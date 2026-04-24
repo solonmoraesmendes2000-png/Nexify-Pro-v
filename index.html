@@ -1,0 +1,3316 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <title>Nexify | App Multifunções Premium - Ultimate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --bg-deep: #0a0a0f;
+            --bg-surface: rgba(18, 18, 24, 0.85);
+            --bg-surface-solid: #121218;
+            --glass-edge: rgba(255, 255, 255, 0.05);
+            --gold-primary: #e6b422;
+            --gold-glow: #f5c542;
+            --gold-dark: #c49b1a;
+            --accent-blue: #2b6ef0;
+            --accent-cyan: #00c6fb;
+            --text-primary: #f0f0f5;
+            --text-secondary: #a0a0b0;
+            --border-light: rgba(230, 180, 34, 0.25);
+            --shadow-card: 0 15px 35px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(230, 180, 34, 0.1) inset;
+            --transition-smooth: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            --grad-gold: linear-gradient(135deg, #e6b422, #ffd966, #e6b422);
+            --success: #32d74b;
+            --warning: #ff9f0a;
+            --danger: #ff453a;
+            --event-work: #2b6ef0;
+            --event-personal: #32d74b;
+            --event-health: #ff9f0a;
+            --event-study: #bf5af2;
+            --event-leisure: #ff453a;
+        }
+
+        body.light-mode {
+            --bg-deep: #f5f7fc;
+            --bg-surface: rgba(255, 255, 255, 0.85);
+            --bg-surface-solid: #ffffff;
+            --glass-edge: rgba(0, 0, 0, 0.05);
+            --text-primary: #1a1a2e;
+            --text-secondary: #5a5a70;
+            --border-light: rgba(230, 180, 34, 0.4);
+            --shadow-card: 0 15px 35px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(230, 180, 34, 0.2) inset;
+        }
+
+        body {
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background: radial-gradient(circle at 20% 40%, rgba(0, 198, 251, 0.08) 0%, transparent 45%),
+                        radial-gradient(circle at 85% 70%, rgba(230, 180, 52, 0.12) 0%, transparent 55%);
+        }
+
+        .header {
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(16px);
+            background: rgba(10, 10, 15, 0.5);
+            border-bottom: 1px solid var(--border-light);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        body.light-mode .header {
+            background: rgba(245, 247, 252, 0.7);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--grad-gold);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(230, 180, 34, 0.4);
+            animation: glowPulse 2s infinite;
+        }
+        @keyframes glowPulse {
+            0%, 100% { box-shadow: 0 4px 15px rgba(230, 180, 34, 0.4); }
+            50% { box-shadow: 0 4px 25px rgba(230, 180, 34, 0.8); }
+        }
+        .logo-text {
+            font-weight: 800;
+            font-size: 1.4rem;
+            letter-spacing: -0.5px;
+            background: var(--grad-gold);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .logo-sub {
+            font-size: 0.65rem;
+            color: var(--gold-primary);
+            letter-spacing: 1px;
+        }
+        .theme-btn {
+            background: var(--grad-gold);
+            border: none;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            color: #0a0a0f;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 18px 90px 18px;
+            height: calc(100% - 65px);
+        }
+        .container::-webkit-scrollbar {
+            width: 4px;
+        }
+        .container::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .container::-webkit-scrollbar-thumb {
+            background: var(--gold-primary);
+            border-radius: 10px;
+        }
+
+        .card {
+            background: var(--bg-surface);
+            backdrop-filter: blur(14px);
+            border-radius: 32px;
+            padding: 22px 20px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-card);
+            transition: var(--transition-smooth);
+        }
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(230, 180, 52, 0.5);
+        }
+        .card h2 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            color: var(--gold-primary);
+            margin-bottom: 18px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border-left: 3px solid var(--gold-primary);
+            border-right: 3px solid var(--gold-primary);
+            padding: 0 12px;
+        }
+
+        /* ========== ESTILOS DA ÁREA DE TREINO ========== */
+        .gym-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .muscle-group-card {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 28px;
+            padding: 16px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border-light, rgba(230, 180, 34, 0.25));
+            transition: transform 0.2s;
+        }
+
+        .muscle-group-card:hover {
+            transform: scale(1.01);
+            background: rgba(230, 180, 52, 0.08);
+        }
+
+        .muscle-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 16px;
+            border-bottom: 1px dashed var(--gold-primary, #e6b422);
+            padding-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .muscle-icon {
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #e6b422, #ffd966, #e6b422);
+            border-radius: 60px;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .muscle-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #e6b422, #ffd966, #e6b422);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            margin: 10px 0 5px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--grad-gold);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        .progress-text {
+            font-size: 0.7rem;
+            color: var(--gold-primary);
+            text-align: right;
+        }
+
+        .exercise-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .exercise-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            flex-wrap: wrap;
+        }
+
+        .exercise-list li:last-child {
+            border-bottom: none;
+        }
+
+        .exercise-list li input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            accent-color: var(--gold-primary, #e6b422);
+        }
+
+        .exercise-list li span {
+            flex: 1;
+            font-weight: 500;
+        }
+
+        .exercise-img-preview {
+            width: 45px;
+            height: 45px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            border: 1px solid var(--border-light, rgba(230, 180, 34, 0.25));
+        }
+
+        .exercise-notes {
+            width: 100%;
+            margin-top: 5px;
+            margin-left: 0;
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+        }
+
+        .exercise-notes input {
+            width: 100%;
+            padding: 5px 10px;
+            font-size: 0.7rem;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid var(--border-light);
+            border-radius: 15px;
+            color: var(--text-primary);
+        }
+
+        .rest-timer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+            margin-bottom: 5px;
+            padding: 10px 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 40px;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        .rest-timer .rest-label {
+            font-size: 0.7rem;
+            color: var(--gold-primary);
+            font-weight: 600;
+        }
+
+        .rest-timer button {
+            background: var(--grad-gold);
+            border: none;
+            border-radius: 25px;
+            padding: 6px 16px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            cursor: pointer;
+            color: #0a0a0f;
+            min-width: 70px;
+            transition: all 0.2s;
+        }
+
+        .rest-timer button:active {
+            transform: scale(0.95);
+        }
+
+        .rest-timer button:disabled {
+            opacity: 0.5;
+            transform: none;
+        }
+
+        .rest-timer .rest-display {
+            font-family: monospace;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--gold-primary);
+            min-width: 80px;
+            text-align: center;
+            background: rgba(0,0,0,0.3);
+            padding: 4px 10px;
+            border-radius: 25px;
+        }
+
+        .rest-select {
+            background: rgba(0,0,0,0.5);
+            border: 1px solid var(--border-light);
+            border-radius: 25px;
+            padding: 6px 12px;
+            color: var(--text-primary);
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
+
+        .note-premium {
+            margin-top: 12px;
+            background: rgba(230, 180, 52, 0.15);
+            border-radius: 20px;
+            padding: 10px;
+            font-size: 0.75rem;
+            text-align: center;
+            color: var(--gold-primary, #e6b422);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #e6b422, #ffd966, #e6b422) !important;
+            color: #0a0a0f !important;
+            box-shadow: 0 4px 12px rgba(230, 180, 52, 0.3);
+            font-weight: 700;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 28px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-gold:active {
+            transform: scale(0.97);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        /* ========== ESTILOS DA BÚSSOLA MELHORADA ========== */
+        .compass-container {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            margin: 0 auto 20px;
+        }
+        .compass-rose {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, rgba(230,180,52,0.2), rgba(0,0,0,0.5));
+            box-shadow: 0 0 25px rgba(230,180,52,0.4), inset 0 0 12px rgba(0,0,0,0.3);
+            position: relative;
+            border: 2px solid var(--gold-primary);
+        }
+        /* Marcadores de direção na rosa dos ventos */
+        .direction-markers {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+        .direction-marker {
+            position: absolute;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: var(--gold-primary);
+            text-shadow: 0 0 5px rgba(0,0,0,0.5);
+        }
+        .marker-n { top: 5px; left: 50%; transform: translateX(-50%); }
+        .marker-s { bottom: 5px; left: 50%; transform: translateX(-50%); }
+        .marker-e { right: 5px; top: 50%; transform: translateY(-50%); }
+        .marker-w { left: 5px; top: 50%; transform: translateY(-50%); }
+        .marker-ne { top: 15px; right: 25px; }
+        .marker-nw { top: 15px; left: 25px; }
+        .marker-se { bottom: 15px; right: 25px; }
+        .marker-sw { bottom: 15px; left: 25px; }
+        
+        .compass-needle {
+            position: absolute;
+            width: 8px;
+            height: 120px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%) rotate(0deg);
+            transform-origin: 50% 50%;
+            transition: transform 0.05s linear;
+            filter: drop-shadow(0 0 5px gold);
+            z-index: 10;
+        }
+        .needle-north { position: absolute; width: 100%; height: 55%; background: #ff4d4d; top: 0; border-radius: 4px 4px 0 0; }
+        .needle-south { position: absolute; width: 100%; height: 45%; background: #aaa; bottom: 0; border-radius: 0 0 4px 4px; }
+        .needle-center { position: absolute; width: 20px; height: 20px; background: radial-gradient(circle, #fff2b5, #e6b422); border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 12px gold; z-index: 11; }
+        .compass-degrees { font-size: 2rem; font-weight: 700; font-family: monospace; background: var(--grad-gold); -webkit-background-clip: text; background-clip: text; color: transparent; text-align: center; }
+        .direction-name { font-size: 1.2rem; font-weight: bold; color: var(--gold-primary); text-align: center; margin-top: 10px; }
+
+        /* ========== ESTILOS DA ABA TEMPO ========== */
+        .time-section {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 28px;
+            padding: 18px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-light);
+        }
+        .time-section-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--gold-primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-left: 2px solid var(--gold-primary);
+            padding-left: 10px;
+        }
+        .ios-time {
+            font-size: 2.5rem;
+            font-weight: 700;
+            font-family: monospace;
+            text-align: center;
+            letter-spacing: 2px;
+            background: var(--grad-gold);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .timer-display {
+            font-size: 3rem;
+            font-weight: 700;
+            font-family: monospace;
+            text-align: center;
+            background: var(--grad-gold);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 10px 0;
+        }
+        .preset-buttons {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 10px 0;
+        }
+        .preset-btn {
+            background: rgba(230, 180, 52, 0.2);
+            border: 1px solid var(--gold-primary);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            color: var(--text-primary);
+        }
+        .progress-circle {
+            width: 120px;
+            height: 120px;
+            margin: 10px auto;
+            position: relative;
+        }
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+        .progress-ring-circle {
+            transition: stroke-dashoffset 0.35s;
+            stroke: var(--gold-primary);
+        }
+        .timer-text-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .world-clock-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .city-clock {
+            background: rgba(0,0,0,0.3);
+            border-radius: 20px;
+            padding: 10px;
+            text-align: center;
+        }
+        .city-name {
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .city-time {
+            font-size: 1rem;
+            font-family: monospace;
+            font-weight: bold;
+            color: var(--gold-primary);
+        }
+        .history-list {
+            max-height: 150px;
+            overflow-y: auto;
+        }
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px;
+            border-bottom: 1px solid var(--border-light);
+            font-size: 0.75rem;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        .time-input-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+        .time-input-group input {
+            width: 80px;
+            text-align: center;
+            margin-bottom: 0;
+        }
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .stopwatch-ios { text-align: center; }
+        .stopwatch-ios .display {
+            font-size: 2.5rem;
+            font-weight: 600;
+            font-family: monospace;
+            text-align: center;
+            margin: 20px 0;
+            background: var(--grad-gold);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+        }
+        .stopwatch-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        .stopwatch-btn {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: none;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            background: rgba(100, 100, 120, 0.25);
+            color: var(--text-primary);
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .stopwatch-btn:active {
+            transform: scale(0.95);
+        }
+        .stopwatch-btn-start {
+            background: #0a2a12;
+            color: #32d74b;
+            border: 2px solid #32d74b;
+        }
+        .stopwatch-btn-start.stop {
+            background: #320e0b;
+            color: #ff453a;
+            border: 2px solid #ff453a;
+        }
+        .laps-container {
+            max-height: 150px;
+            overflow-y: auto;
+            margin-top: 15px;
+            border-top: 1px solid var(--border-light);
+        }
+        .lap-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px;
+            border-bottom: 1px solid var(--border-light);
+            font-size: 0.8rem;
+        }
+        .alarm-item {
+            background: rgba(0,0,0,0.2);
+            border-radius: 20px;
+            padding: 10px 15px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .delete-btn {
+            background: rgba(255, 77, 77, 0.8);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            cursor: pointer;
+        }
+        .result-box {
+            background: rgba(0,0,0,0.25);
+            border-radius: 24px;
+            padding: 14px;
+            backdrop-filter: blur(8px);
+            margin-top: 12px;
+        }
+        .calendar-view-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .view-btn {
+            background: rgba(120,120,140,0.2);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            color: var(--text-primary);
+        }
+        .view-btn.active {
+            background: var(--grad-gold);
+            color: #0a0a0f;
+        }
+        .calendar-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .calendar-nav button {
+            background: var(--grad-gold);
+            color: #0a0a0f;
+            padding: 6px 14px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .calendar-day {
+            background: rgba(150,150,170,0.15);
+            border-radius: 30px;
+            padding: 8px 4px;
+            transition: 0.1s;
+            cursor: pointer;
+            position: relative;
+        }
+        .calendar-day.today {
+            background: var(--gold-primary);
+            color: #0a0a0f;
+            font-weight: bold;
+        }
+        .calendar-day.has-event {
+            border: 2px solid var(--gold-primary);
+        }
+        .event-indicator {
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--gold-primary);
+        }
+        .search-bar {
+            margin-bottom: 15px;
+        }
+        .search-bar input {
+            width: 100%;
+            padding: 10px 15px;
+            border-radius: 25px;
+            border: 1px solid var(--border-light);
+            background: rgba(0,0,0,0.3);
+            color: var(--text-primary);
+        }
+        .event-form {
+            background: rgba(0,0,0,0.2);
+            border-radius: 24px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        .event-form-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        .event-form-row input, .event-form-row select, .event-form-row textarea {
+            flex: 1;
+            margin-bottom: 0;
+        }
+        .event-category {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+        }
+        .category-work { background: var(--event-work); color: white; }
+        .category-personal { background: var(--event-personal); color: white; }
+        .category-health { background: var(--event-health); color: white; }
+        .category-study { background: var(--event-study); color: white; }
+        .category-leisure { background: var(--event-leisure); color: white; }
+        .priority-high { border-left: 4px solid var(--danger); }
+        .priority-medium { border-left: 4px solid var(--warning); }
+        .priority-low { border-left: 4px solid var(--success); }
+        .events-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .event-item {
+            background: rgba(0,0,0,0.2);
+            border-radius: 20px;
+            padding: 12px;
+            margin-bottom: 8px;
+            transition: 0.2s;
+        }
+        .event-item:hover {
+            background: rgba(0,0,0,0.4);
+        }
+        .event-title {
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .event-details {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            margin-top: 5px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .task-list {
+            margin-top: 15px;
+        }
+        .task-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .task-item input {
+            width: 18px;
+            height: 18px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .stat-card {
+            background: rgba(0,0,0,0.2);
+            border-radius: 20px;
+            padding: 10px;
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--gold-primary);
+        }
+        .calc-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 10px;
+        }
+        .calc-tab {
+            background: rgba(120,120,140,0.2);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            color: var(--text-primary);
+            font-size: 0.75rem;
+            transition: all 0.2s;
+        }
+        .calc-tab.active {
+            background: var(--grad-gold);
+            color: #0a0a0f;
+        }
+        .calc-tab:hover {
+            transform: scale(1.05);
+        }
+        .calc-panel {
+            display: none;
+            animation: fadeSlide 0.3s ease-out;
+        }
+        .calc-panel.active-panel {
+            display: block;
+        }
+        .calc-history {
+            max-height: 200px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 20px;
+        }
+        .calc-history-item {
+            padding: 8px 12px;
+            border-bottom: 1px solid var(--border-light);
+            font-size: 0.75rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            transition: all 0.2s;
+            border-radius: 12px;
+        }
+        .calc-history-item:hover {
+            background: rgba(230,180,52,0.2);
+            transform: translateX(5px);
+        }
+        .calc-display {
+            font-size: 2.5rem;
+            text-align: right;
+            padding: 15px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 20px;
+            margin-bottom: 15px;
+            font-family: monospace;
+            word-break: break-all;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .calc-display:hover {
+            background: rgba(0,0,0,0.4);
+        }
+        .calc-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+        .calc-btn {
+            background: rgba(100,100,120,0.2);
+            border: none;
+            padding: 15px;
+            border-radius: 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            color: var(--text-primary);
+            transition: all 0.1s;
+            position: relative;
+            overflow: hidden;
+        }
+        .calc-btn:active {
+            transform: scale(0.95);
+        }
+        .calc-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s;
+        }
+        .calc-btn:active::after {
+            width: 100%;
+            height: 100%;
+        }
+        .calc-btn-gold {
+            background: var(--grad-gold);
+            color: #0a0a0f;
+            font-weight: bold;
+        }
+        .converter-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+        .converter-group input, .converter-group select {
+            flex: 1;
+            margin-bottom: 0;
+        }
+        .result-highlight {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--gold-primary);
+            text-align: center;
+        }
+        .memory-buttons {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        .memory-btn {
+            background: rgba(100,100,120,0.15);
+            border: 1px solid var(--border-light);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .memory-btn:hover {
+            background: var(--grad-gold);
+            color: #0a0a0f;
+        }
+        .calc-mode-toggle, .finance-nav {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .calc-mode-toggle button, .finance-nav button {
+            background: rgba(120,120,140,0.2);
+            border-radius: 40px;
+            padding: 8px 20px;
+            color: var(--text-primary);
+        }
+        .calc-mode-toggle button.active-calc, .finance-nav button.active-fin {
+            background: var(--grad-gold);
+            color: #0a0a0f;
+            font-weight: bold;
+        }
+        .buttons-scientific {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+        }
+        .currency-select-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 60px;
+            padding: 6px 16px;
+            margin-bottom: 12px;
+        }
+        .currency-flag { font-size: 1.8rem; }
+        .flashlight-premium { text-align: center; }
+        .flashlight-btn-premium {
+            width: 180px; height: 180px; border-radius: 90px;
+            background: var(--grad-gold); border: none; font-size: 5rem;
+            cursor: pointer; transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(230, 180, 34, 0.5);
+            margin: 20px auto; display: flex; align-items: center; justify-content: center;
+        }
+        .flashlight-btn-premium.active {
+            background: linear-gradient(135deg, #ff8c00, #ffd700);
+            box-shadow: 0 0 40px rgba(255, 140, 0, 0.8);
+            transform: scale(1.05);
+        }
+        .banco-item, .cartao-item, .transacao-item {
+            background: rgba(0,0,0,0.2);
+            border-radius: 20px;
+            padding: 10px 15px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        button, .btn-like {
+            background: rgba(100, 100, 120, 0.15);
+            border: none;
+            padding: 10px 18px;
+            border-radius: 28px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.2s;
+            color: var(--text-primary);
+        }
+        button:active { transform: scale(0.97); }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid var(--border-light);
+            border-radius: 24px;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            margin-bottom: 12px;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 0 2px rgba(230, 180, 52, 0.2);
+        }
+
+        .nav-bar {
+            position: fixed;
+            bottom: 16px;
+            left: 16px;
+            right: 16px;
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(20px);
+            display: flex;
+            justify-content: space-between;
+            border-radius: 48px;
+            padding: 8px 12px;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+            z-index: 200;
+            gap: 4px;
+            overflow-x: auto;
+        }
+        body.light-mode .nav-bar {
+            background: rgba(255, 255, 255, 0.85);
+        }
+        .nav-bar::-webkit-scrollbar { display: none; }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            font-size: 0.65rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 40px;
+            transition: 0.2s;
+            min-width: 64px;
+            cursor: pointer;
+        }
+        .nav-item.active {
+            background: var(--grad-gold);
+            color: #0a0a0f;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .nav-icon {
+            font-size: 1.35rem;
+            margin-bottom: 2px;
+        }
+
+        section {
+            display: none;
+            animation: fadeSlide 0.35s ease-out;
+        }
+        section.active {
+            display: block;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 480px) {
+            .nav-item { min-width: 55px; font-size: 0.6rem; }
+            .card { padding: 18px; }
+            .timer-display { font-size: 2rem; }
+            .stopwatch-ios .display { font-size: 2rem; }
+            .stopwatch-btn { width: 65px; height: 65px; font-size: 0.75rem; }
+            .calendar-grid { gap: 4px; }
+            .calendar-day { padding: 6px 2px; font-size: 0.8rem; }
+            .calc-buttons { gap: 5px; }
+            .calc-btn { padding: 10px; font-size: 0.8rem; }
+            .rest-timer { gap: 6px; }
+            .rest-timer button { padding: 4px 10px; font-size: 0.65rem; min-width: 55px; }
+            .rest-timer .rest-display { font-size: 0.9rem; min-width: 65px; }
+            .compass-container { width: 250px; height: 250px; }
+            .direction-marker { font-size: 0.7rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <div class="logo-icon">⚡</div>
+            <div>
+                <div class="logo-text">NEXIFY</div>
+                <div class="logo-sub">PREMIUM ELITE</div>
+            </div>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">✨ Light</button>
+    </div>
+
+    <div class="container">
+        <!-- TREINO -->
+        <section id="gym">
+            <div class="card">
+                <h2>🏋️ TREINO INTELIGENTE - SÉRIES GUIADAS</h2>
+                <div id="gymPremiumContainer" class="gym-grid"></div>
+                <div class="action-buttons">
+                    <button class="btn-gold" onclick="exportGymProgress()">📤 Exportar Progresso</button>
+                    <button class="btn-gold" onclick="importGymProgress()">📥 Importar Progresso</button>
+                </div>
+                <div class="note-premium">
+                    ✅ Marque os exercícios concluídos | 📝 Adicione anotações pessoais | ⏱️ Timer de descanso em cada exercício
+                </div>
+            </div>
+        </section>
+
+        <!-- BÚSSOLA MELHORADA -->
+        <section id="compass">
+            <div class="card">
+                <h2>🧭 Bússola de Precisão</h2>
+                <div class="compass-container">
+                    <div class="compass-rose">
+                        <div class="direction-markers">
+                            <div class="direction-marker marker-n">N</div>
+                            <div class="direction-marker marker-s">S</div>
+                            <div class="direction-marker marker-e">E</div>
+                            <div class="direction-marker marker-w">W</div>
+                            <div class="direction-marker marker-ne">NE</div>
+                            <div class="direction-marker marker-nw">NW</div>
+                            <div class="direction-marker marker-se">SE</div>
+                            <div class="direction-marker marker-sw">SW</div>
+                        </div>
+                    </div>
+                    <div class="compass-needle" id="compassNeedle">
+                        <div class="needle-north"></div>
+                        <div class="needle-south"></div>
+                        <div class="needle-center"></div>
+                    </div>
+                </div>
+                <div class="compass-degrees" id="compassDegrees">0°</div>
+                <div class="direction-name" id="compassDirection">Norte</div>
+                <button class="btn-gold" style="margin-top:16px;" onclick="initCompass()">🎯 Calibrar Sensores</button>
+            </div>
+        </section>
+
+        <!-- CALENDÁRIO/EVENTOS -->
+        <section id="calendar">
+            <div class="card">
+                <h2>📅 AGENDA PREMIUM - EVENTOS INTELIGENTES</h2>
+                
+                <div class="calendar-view-toggle">
+                    <button class="view-btn active" onclick="setCalendarView('month')">📆 Mês</button>
+                    <button class="view-btn" onclick="setCalendarView('week')">📅 Semana</button>
+                    <button class="view-btn" onclick="setCalendarView('tasks')">✅ Tarefas</button>
+                </div>
+
+                <div class="calendar-nav">
+                    <button onclick="changeMonth(-1)">◀ Anterior</button>
+                    <h3 id="monthYearDisplay"></h3>
+                    <button onclick="changeMonth(1)">Próximo ▶</button>
+                    <button onclick="goToToday()">📅 Hoje</button>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="searchEvents" placeholder="🔍 Buscar eventos...">
+                </div>
+
+                <div id="calendarGrid" class="calendar-grid"></div>
+
+                <div class="event-form">
+                    <div class="event-form-row">
+                        <input type="text" id="eventTitle" placeholder="Título do evento">
+                        <select id="eventCategory">
+                            <option value="work">💼 Trabalho</option>
+                            <option value="personal">🏠 Pessoal</option>
+                            <option value="health">💚 Saúde</option>
+                            <option value="study">📚 Estudo</option>
+                            <option value="leisure">🎮 Lazer</option>
+                        </select>
+                        <select id="eventPriority">
+                            <option value="high">🔴 Alta Prioridade</option>
+                            <option value="medium">🟡 Média Prioridade</option>
+                            <option value="low">🟢 Baixa Prioridade</option>
+                        </select>
+                    </div>
+                    <div class="event-form-row">
+                        <input type="time" id="eventTime" placeholder="Horário">
+                        <select id="eventRecurrence">
+                            <option value="none">🔂 Única vez</option>
+                            <option value="daily">📅 Diário</option>
+                            <option value="weekly">📆 Semanal</option>
+                            <option value="monthly">📅 Mensal</option>
+                            <option value="yearly">🎉 Anual</option>
+                        </select>
+                        <input type="number" id="eventReminder" placeholder="Lembrar (min antes)" value="15" style="width:100px;">
+                    </div>
+                    <div class="event-form-row">
+                        <textarea id="eventNotes" rows="2" placeholder="📝 Descrição/Notas do evento..."></textarea>
+                    </div>
+                    <div class="event-form-row">
+                        <button class="btn-gold" onclick="addEvent()">➕ Adicionar Evento</button>
+                        <button onclick="exportEvents()">📤 Exportar</button>
+                        <button onclick="importEvents()">📥 Importar</button>
+                    </div>
+                </div>
+
+                <div id="weatherForDate" class="result-box" style="margin-bottom:15px;">🌤️ Selecione uma data para ver o clima</div>
+                <div id="selectedDateMsg" class="selected-date-box">📌 Selecione uma data no calendário</div>
+                <div class="events-list" id="eventsList"></div>
+
+                <div class="stats-grid" id="statsGrid"></div>
+
+                <div class="task-list">
+                    <h3 style="font-size:0.9rem; margin-bottom:10px;">✅ Lista de Tarefas do Dia</h3>
+                    <div id="taskList"></div>
+                    <div style="display:flex; gap:8px; margin-top:10px;">
+                        <input type="text" id="newTask" placeholder="Nova tarefa...">
+                        <button onclick="addTask()">Adicionar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CALCULADORA -->
+        <section id="calc">
+            <div class="card">
+                <h2>🧮 CALCULADORA INTELIGENTE - COMPLETA</h2>
+                
+                <div class="calc-tabs">
+                    <button class="calc-tab active" onclick="setCalcPanel('basic')">📱 Básica</button>
+                    <button class="calc-tab" onclick="setCalcPanel('scientific')">🔬 Científica</button>
+                    <button class="calc-tab" onclick="setCalcPanel('finance')">💰 Financeira</button>
+                    <button class="calc-tab" onclick="setCalcPanel('health')">💚 Saúde</button>
+                    <button class="calc-tab" onclick="setCalcPanel('convert')">🔄 Conversor</button>
+                    <button class="calc-tab" onclick="setCalcPanel('date')">📅 Data</button>
+                    <button class="calc-tab" onclick="setCalcPanel('math')">📐 Matemática</button>
+                </div>
+
+                <div class="memory-buttons">
+                    <button class="memory-btn" onclick="memoryClear()">MC</button>
+                    <button class="memory-btn" onclick="memoryRecall()">MR</button>
+                    <button class="memory-btn" onclick="memoryAdd()">M+</button>
+                    <button class="memory-btn" onclick="memorySubtract()">M-</button>
+                </div>
+
+                <div class="calc-history" id="calcHistory">
+                    <div style="text-align:center; opacity:0.6;">Histórico de cálculos</div>
+                </div>
+
+                <div id="basicPanel" class="calc-panel active-panel">
+                    <div class="calc-display" id="basicDisplay" onclick="copyResult()">0</div>
+                    <div class="calc-buttons">
+                        <button class="calc-btn" onclick="calcClear()">AC</button>
+                        <button class="calc-btn" onclick="calcChangeSign()">+/-</button>
+                        <button class="calc-btn" onclick="calcPercentage()">%</button>
+                        <button class="calc-btn calc-btn-gold" onclick="calcSetOperator('/')">÷</button>
+                        
+                        <button class="calc-btn" onclick="calcAddNumber('7')">7</button>
+                        <button class="calc-btn" onclick="calcAddNumber('8')">8</button>
+                        <button class="calc-btn" onclick="calcAddNumber('9')">9</button>
+                        <button class="calc-btn calc-btn-gold" onclick="calcSetOperator('*')">×</button>
+                        
+                        <button class="calc-btn" onclick="calcAddNumber('4')">4</button>
+                        <button class="calc-btn" onclick="calcAddNumber('5')">5</button>
+                        <button class="calc-btn" onclick="calcAddNumber('6')">6</button>
+                        <button class="calc-btn calc-btn-gold" onclick="calcSetOperator('-')">−</button>
+                        
+                        <button class="calc-btn" onclick="calcAddNumber('1')">1</button>
+                        <button class="calc-btn" onclick="calcAddNumber('2')">2</button>
+                        <button class="calc-btn" onclick="calcAddNumber('3')">3</button>
+                        <button class="calc-btn calc-btn-gold" onclick="calcSetOperator('+')">+</button>
+                        
+                        <button class="calc-btn" style="grid-column:span 2;" onclick="calcAddNumber('0')">0</button>
+                        <button class="calc-btn" onclick="calcAddNumber('.')">,</button>
+                        <button class="calc-btn" onclick="calcBackspace()">⌫</button>
+                        <button class="calc-btn calc-btn-gold" onclick="calcSolve()">=</button>
+                    </div>
+                </div>
+
+                <div id="scientificPanel" class="calc-panel">
+                    <div class="calc-display" id="sciDisplayCalc" onclick="copyResult()">0</div>
+                    <div class="calc-buttons" style="grid-template-columns: repeat(5, 1fr);">
+                        <button class="calc-btn" onclick="calcScientific('sin')">sin</button>
+                        <button class="calc-btn" onclick="calcScientific('cos')">cos</button>
+                        <button class="calc-btn" onclick="calcScientific('tan')">tan</button>
+                        <button class="calc-btn" onclick="calcScientific('asin')">asin</button>
+                        <button class="calc-btn" onclick="calcScientific('acos')">acos</button>
+                        <button class="calc-btn" onclick="calcScientific('atan')">atan</button>
+                        <button class="calc-btn" onclick="calcScientific('sqrt')">√</button>
+                        <button class="calc-btn" onclick="calcScientific('log')">log</button>
+                        <button class="calc-btn" onclick="calcScientific('ln')">ln</button>
+                        <button class="calc-btn" onclick="calcScientific('exp')">e^x</button>
+                        <button class="calc-btn" onclick="calcScientific('pow2')">x²</button>
+                        <button class="calc-btn" onclick="calcScientific('pow3')">x³</button>
+                        <button class="calc-btn" onclick="calcScientific('pi')">π</button>
+                        <button class="calc-btn" onclick="calcScientific('e')">e</button>
+                        <button class="calc-btn" onclick="calcScientific('fact')">n!</button>
+                        <button class="calc-btn" onclick="calcScientific('recip')">1/x</button>
+                        <button class="calc-btn" onclick="calcScientific('abs')">|x|</button>
+                        <button class="calc-btn" onclick="calcAddNumber('7')">7</button>
+                        <button class="calc-btn" onclick="calcAddNumber('8')">8</button>
+                        <button class="calc-btn" onclick="calcAddNumber('9')">9</button>
+                        <button class="calc-btn calc-btn-gold" onclick="calcSetOperator('/')">÷</button>
+                        <button class="calc-btn" onclick="calcAddNumber('4')">4</button>
+                        <button class="calc-btn" onclick="calcAddNumber('5')">5</button>
+                        <button class="calc-btn" onclick="calcAddNumber('6')">6</button>
+                        <button class="calc-btn calc-btn-gold" onclick="calcSetOperator('*')">×</button>
+                        <button class="calc-btn" onclick="calcAddNumber('1')">1</button>
+                        <button class="calc-btn" onclick="calcAddNumber('2')">2</button>
+                        <button class="calc-btn" onclick="calcAddNumber('3')">3</button>
+                        <button class="calc-btn calc-btn-gold" onclick="calcSetOperator('-')">−</button>
+                        <button class="calc-btn" onclick="calcAddNumber('0')">0</button>
+                        <button class="calc-btn" onclick="calcAddNumber('.')">,</button>
+                        <button class="calc-btn" onclick="calcClear()">C</button>
+                        <button class="calc-btn calc-btn-gold" onclick="calcSetOperator('+')">+</button>
+                        <button class="calc-btn calc-btn-gold" style="grid-column:span 2;" onclick="calcSolve()">=</button>
+                    </div>
+                </div>
+
+                <div id="financePanel" class="calc-panel">
+                    <h3 style="font-size:0.9rem; margin-bottom:10px;">💰 Juros Simples</h3>
+                    <input type="number" id="jurosCapital" placeholder="Capital (R$)">
+                    <input type="number" id="jurosTaxa" placeholder="Taxa (%) ao mês">
+                    <input type="number" id="jurosTempo" placeholder="Tempo (meses)">
+                    <button class="btn-gold" onclick="calcularJurosSimples()">Calcular Juros Simples</button>
+                    <div id="jurosSimplesResult" class="result-box"></div>
+
+                    <h3 style="font-size:0.9rem; margin:15px 0 10px 0;">📈 Juros Compostos</h3>
+                    <input type="number" id="compostoCapital" placeholder="Capital (R$)">
+                    <input type="number" id="compostoTaxa" placeholder="Taxa (%) ao mês">
+                    <input type="number" id="compostoTempo" placeholder="Período (meses)">
+                    <button class="btn-gold" onclick="calcularJurosCompostos()">Calcular Juros Compostos</button>
+                    <div id="jurosCompostosResult" class="result-box"></div>
+
+                    <h3 style="font-size:0.9rem; margin:15px 0 10px 0;">💸 Calculadora de Parcelas</h3>
+                    <input type="number" id="parcelaValor" placeholder="Valor total (R$)">
+                    <input type="number" id="parcelaNumero" placeholder="Número de parcelas">
+                    <input type="number" id="parcelaJuros" placeholder="Juros (%) ao mês">
+                    <button class="btn-gold" onclick="calcularParcelas()">Calcular Parcelas</button>
+                    <div id="parcelasResult" class="result-box"></div>
+
+                    <h3 style="font-size:0.9rem; margin:15px 0 10px 0;">🏷️ Calculadora de Desconto</h3>
+                    <input type="number" id="descontoOriginal" placeholder="Preço original (R$)">
+                    <input type="number" id="descontoPercent" placeholder="Desconto (%)">
+                    <button class="btn-gold" onclick="calcularDesconto()">Calcular Desconto</button>
+                    <div id="descontoResult" class="result-box"></div>
+
+                    <h3 style="font-size:0.9rem; margin:15px 0 10px 0;">📊 Taxa Equivalente</h3>
+                    <input type="number" id="taxaOriginal" placeholder="Taxa original (%)">
+                    <select id="periodoOrigem">
+                        <option value="mes">Mês</option>
+                        <option value="ano">Ano</option>
+                    </select>
+                    <span>→</span>
+                    <select id="periodoDestino">
+                        <option value="mes">Mês</option>
+                        <option value="ano">Ano</option>
+                    </select>
+                    <button class="btn-gold" onclick="calcularTaxaEquivalente()">Calcular</button>
+                    <div id="taxaEquivalenteResult" class="result-box"></div>
+                </div>
+
+                <div id="healthPanel" class="calc-panel">
+                    <h3 style="font-size:0.9rem; margin-bottom:10px;">📏 Calculadora IMC</h3>
+                    <input type="number" id="imcPeso" placeholder="Peso (kg)">
+                    <input type="number" id="imcAltura" placeholder="Altura (m)">
+                    <button class="btn-gold" onclick="calcularIMC()">Calcular IMC</button>
+                    <div id="imcResult" class="result-box"></div>
+
+                    <h3 style="font-size:0.9rem; margin:15px 0 10px 0;">🔥 Gasto Calórico</h3>
+                    <select id="atividadeTipo">
+                        <option value="correr">🏃 Correr (600 cal/h)</option>
+                        <option value="caminhar">🚶 Caminhar (300 cal/h)</option>
+                        <option value="natacao">🏊 Natação (500 cal/h)</option>
+                        <option value="musculacao">💪 Musculação (400 cal/h)</option>
+                        <option value="ciclismo">🚲 Ciclismo (450 cal/h)</option>
+                    </select>
+                    <input type="number" id="atividadeTempo" placeholder="Tempo (minutos)">
+                    <button class="btn-gold" onclick="calcularCalorias()">Calcular Calorias</button>
+                    <div id="caloriasResult" class="result-box"></div>
+
+                    <h3 style="font-size:0.9rem; margin:15px 0 10px 0;">❤️ Taxa Metabólica Basal</h3>
+                    <select id="tmbGenero">
+                        <option value="masculino">Masculino</option>
+                        <option value="feminino">Feminino</option>
+                    </select>
+                    <input type="number" id="tmbPeso" placeholder="Peso (kg)">
+                    <input type="number" id="tmbAltura" placeholder="Altura (cm)">
+                    <input type="number" id="tmbIdade" placeholder="Idade (anos)">
+                    <button class="btn-gold" onclick="calcularTMB()">Calcular TMB</button>
+                    <div id="tmbResult" class="result-box"></div>
+                </div>
+
+                <div id="convertPanel" class="calc-panel">
+                    <h3 style="font-size:0.9rem; margin-bottom:10px;">📏 Conversor de Unidades</h3>
+                    <div class="converter-group">
+                        <input type="number" id="valorUnidade" placeholder="Valor">
+                        <select id="unidadeCategoria">
+                            <option value="comprimento">Comprimento</option>
+                            <option value="massa">Massa/Weight</option>
+                            <option value="temperatura">Temperatura</option>
+                        </select>
+                    </div>
+                    <div class="converter-group">
+                        <select id="unidadeDe"></select>
+                        <span>→</span>
+                        <select id="unidadePara"></select>
+                    </div>
+                    <button class="btn-gold" onclick="converterUnidadesMelhorado()">Converter</button>
+                    <div id="unidadeResult" class="result-box"></div>
+
+                    <h3 style="font-size:0.9rem; margin:15px 0 10px 0;">🔢 Conversor de Bases</h3>
+                    <div class="converter-group">
+                        <input type="text" id="baseValor" placeholder="Valor">
+                        <select id="baseDe">
+                            <option value="dec">Decimal</option>
+                            <option value="bin">Binário</option>
+                            <option value="oct">Octal</option>
+                            <option value="hex">Hexadecimal</option>
+                        </select>
+                        <span>→</span>
+                        <select id="basePara">
+                            <option value="dec">Decimal</option>
+                            <option value="bin">Binário</option>
+                            <option value="oct">Octal</option>
+                            <option value="hex">Hexadecimal</option>
+                        </select>
+                    </div>
+                    <button class="btn-gold" onclick="converterBase()">Converter</button>
+                    <div id="baseResult" class="result-box"></div>
+
+                    <h3 style="font-size:0.9rem; margin:15px 0 10px 0;">💾 Armazenamento</h3>
+                    <div class="converter-group">
+                        <input type="number" id="storageValue" placeholder="Valor">
+                        <select id="storageFrom">
+                            <option value="b">Bytes</option>
+                            <option value="kb">KB</option>
+                            <option value="mb">MB</option>
+                            <option value="gb">GB</option>
+                            <option value="tb">TB</option>
+                        </select>
+                        <span>→</span>
+                        <select id="storageTo">
+                            <option value="b">Bytes</option>
+                            <option value="kb">KB</option>
+                            <option value="mb">MB</option>
+                            <option value="gb">GB</option>
+                            <option value="tb">TB</option>
+                        </select>
+                    </div>
+                    <button class="btn-gold" onclick="converterArmazenamento()">Converter</button>
+                    <div id="storageResult" class="result-box"></div>
+                </div>
+
+                <div id="datePanel" class="calc-panel">
+                    <h3 style="font-size:0.9rem; margin-bottom:10px;">📅 Diferença entre Datas</h3>
+                    <input type="date" id="dataInicio">
+                    <input type="date" id="dataFim">
+                    <button class="btn-gold" onclick="calcularDiferencaDatas()">Calcular Diferença</button>
+                    <div id="diferencaDataResult" class="result-box"></div>
+
+                    <h3 style="font-size:0.9rem; margin:15px 0 10px 0;">🎂 Calculadora de Idade</h3>
+                    <input type="date" id="dataNascimento">
+                    <button class="btn-gold" onclick="calcularIdade()">Calcular Idade</button>
+                    <div id="idadeResult" class="result-box"></div>
+
+                    <h3 style="font-size:0.9rem; margin:15px 0 10px 0;">➕ Adicionar Dias</h3>
+                    <input type="date" id="dataBase">
+                    <input type="number" id="diasAdicionar" placeholder="Dias a adicionar">
+                    <button class="btn-gold" onclick="adicionarDias()">Calcular</button>
+                    <div id="adicionarDiasResult" class="result-box"></div>
+                </div>
+
+                <div id="mathPanel" class="calc-panel">
+                    <h3 style="font-size:0.9rem; margin-bottom:10px;">📐 Equação do 2º Grau</h3>
+                    <input type="number" id="eqA" placeholder="Valor de a">
+                    <input type="number" id="eqB" placeholder="Valor de b">
+                    <input type="number" id="eqC" placeholder="Valor de c">
+                    <button class="btn-gold" onclick="resolverEquacao2grau()">Resolver</button>
+                    <div id="eq2Result" class="result-box"></div>
+
+                    <h3 style="font-size:0.9rem; margin:15px 0 10px 0;">📊 Média, Mediana e Moda</h3>
+                    <textarea id="numerosLista" rows="2" placeholder="Digite números separados por vírgula (ex: 1,2,3,4,5)"></textarea>
+                    <button class="btn-gold" onclick="calcularEstatisticas()">Calcular</button>
+                    <div id="estatisticasResult" class="result-box"></div>
+
+                    <h3 style="font-size:0.9rem; margin:15px 0 10px 0;">🔢 Gerador de Números Aleatórios</h3>
+                    <input type="number" id="randMin" placeholder="Mínimo" value="1">
+                    <input type="number" id="randMax" placeholder="Máximo" value="100">
+                    <button class="btn-gold" onclick="gerarNumeroAleatorio()">Gerar</button>
+                    <div id="randomResult" class="result-box"></div>
+                </div>
+
+                <div style="margin-top:20px;">
+                    <h2>📝 Rascunho</h2>
+                    <textarea id="scratchpadText" rows="3" placeholder="Anotações rápidas..."></textarea>
+                    <button onclick="saveScratchpad()">Salvar</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MOEDAS -->
+        <section id="currency">
+            <div class="card">
+                <h2>💱 Câmbio Global</h2>
+                <input type="number" id="currencyAmount" placeholder="Valor" value="1">
+                <div class="currency-select-wrapper"><span class="currency-flag" id="fromFlag">🇺🇸</span><select id="fromCurrency" onchange="updateFlag('from')"></select></div>
+                <div class="currency-select-wrapper"><span class="currency-flag" id="toFlag">🇧🇷</span><select id="toCurrency" onchange="updateFlag('to')"></select></div>
+                <button class="btn-gold" onclick="convertAllCurrencies()">Converter Agora</button>
+                <div id="currencyResultAll" class="result-box">💱 Selecione moedas</div>
+            </div>
+        </section>
+
+        <!-- TEMPO -->
+        <section id="timer">
+            <div class="card">
+                <h2>⏱️ CONTROLE DE TEMPO COMPLETO</h2>
+                
+                <div class="time-section">
+                    <div class="time-section-title">🕐 RELÓGIO DIGITAL</div>
+                    <div class="ios-time" id="currentTime">--:--:--</div>
+                    <div id="currentDate" style="text-align:center; margin-top:5px; font-size:0.8rem;"></div>
+                </div>
+
+                <div class="time-section">
+                    <div class="time-section-title">⏱️ CRONÔMETRO</div>
+                    <div class="stopwatch-ios">
+                        <div class="display" id="stopwatchDisplayIOS">00:00:00,00</div>
+                        <div class="stopwatch-controls">
+                            <button class="stopwatch-btn" id="lapResetBtnIOS">Volta</button>
+                            <button class="stopwatch-btn stopwatch-btn-start" id="startStopBtnIOS">Iniciar</button>
+                            <button class="stopwatch-btn" id="saveStopwatchBtn">💾 Salvar</button>
+                        </div>
+                        <div class="laps-container" id="lapsListIOS"></div>
+                    </div>
+                </div>
+
+                <div class="time-section">
+                    <div class="time-section-title">🍅 MODO POMODORO</div>
+                    <div class="timer-display" id="pomodoroDisplay">25:00</div>
+                    <div id="pomodoroPhase" style="text-align:center; font-size:0.8rem; margin-bottom:10px;">🎯 Foco</div>
+                    <div class="preset-buttons">
+                        <button class="preset-btn" onclick="setPomodoroPreset(25, 'Foco')">⏱️ Foco 25min</button>
+                        <button class="preset-btn" onclick="setPomodoroPreset(5, 'Pausa Curta')">☕ Pausa 5min</button>
+                        <button class="preset-btn" onclick="setPomodoroPreset(15, 'Pausa Longa')">🍵 Pausa 15min</button>
+                    </div>
+                    <div class="progress-circle">
+                        <svg width="120" height="120" class="progress-ring">
+                            <circle stroke="rgba(255,255,255,0.1)" stroke-width="4" fill="transparent" r="54" cx="60" cy="60"/>
+                            <circle class="progress-ring-circle" stroke="var(--gold-primary)" stroke-width="4" fill="transparent" r="54" cx="60" cy="60" stroke-dasharray="339.292" stroke-dashoffset="0"/>
+                        </svg>
+                        <div class="timer-text-center" id="pomodoroCenterText">25:00</div>
+                    </div>
+                    <div class="button-group">
+                        <button class="btn-gold" onclick="startPomodoro()">▶ Iniciar Pomodoro</button>
+                        <button onclick="pausePomodoro()">⏸️ Pausar</button>
+                        <button onclick="resetPomodoro()">🔄 Resetar</button>
+                    </div>
+                    <div id="pomodoroCycles" style="text-align:center; margin-top:10px; font-size:0.7rem;">Ciclos completados: 0</div>
+                </div>
+
+                <div class="time-section">
+                    <div class="time-section-title">⏳ TIMER REGRESSIVO</div>
+                    <div class="timer-display" id="countdownDisplay">00:00:00</div>
+                    <input type="text" id="timerName" placeholder="🏷️ Nome do timer" style="width:100%; margin-bottom:10px;">
+                    <div class="preset-buttons">
+                        <button class="preset-btn" onclick="setCountdownPreset(60)">1min</button>
+                        <button class="preset-btn" onclick="setCountdownPreset(300)">5min</button>
+                        <button class="preset-btn" onclick="setCountdownPreset(900)">15min</button>
+                        <button class="preset-btn" onclick="setCountdownPreset(1800)">30min</button>
+                        <button class="preset-btn" onclick="setCountdownPreset(3600)">1h</button>
+                    </div>
+                    <div class="time-input-group">
+                        <input type="number" id="countdownHours" placeholder="Horas" min="0" value="0" style="width:70px;">
+                        <input type="number" id="countdownMinutes" placeholder="Min" min="0" value="1" style="width:70px;">
+                        <input type="number" id="countdownSeconds" placeholder="Seg" min="0" value="0" style="width:70px;">
+                    </div>
+                    <div class="button-group">
+                        <button class="btn-gold" onclick="startCountdown()">▶ Iniciar</button>
+                        <button onclick="pauseCountdown()">⏸️ Pausar</button>
+                        <button onclick="resetCountdown()">🔄 Reset</button>
+                        <button onclick="repeatCountdown()" id="repeatBtn">🔁 Repetir</button>
+                    </div>
+                    <div id="countdownMessage" class="result-box" style="margin-top:10px; text-align:center;"></div>
+                </div>
+
+                <div class="time-section">
+                    <div class="time-section-title">⏰ ALARMES INTELIGENTES</div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <input type="time" id="alarmTime" style="width:auto; flex:1;">
+                        <input type="text" id="alarmName" placeholder="Nome" style="width:auto; flex:1;">
+                        <select id="alarmRecurrence" style="width:auto;">
+                            <option value="once">🔂 Única</option>
+                            <option value="daily">📅 Diário</option>
+                            <option value="weekly">📆 Semanal</option>
+                        </select>
+                        <button class="btn-gold" onclick="addAlarm()">➕ Criar</button>
+                    </div>
+                    <div id="alarmsList" style="margin-top:15px;"></div>
+                </div>
+
+                <div class="time-section">
+                    <div class="time-section-title">🌍 FUSO HORÁRIO MUNDIAL</div>
+                    <div class="world-clock-grid" id="worldClockGrid"></div>
+                    <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+                        <input type="text" id="newCityName" placeholder="Cidade" style="flex:1;">
+                        <input type="text" id="newCityOffset" placeholder="UTC (ex: -3)" style="flex:1;">
+                        <button onclick="addCityClock()">➕ Adicionar</button>
+                    </div>
+                </div>
+
+                <div class="time-section">
+                    <div class="time-section-title">📊 HISTÓRICO</div>
+                    <div class="history-list" id="timerHistory"></div>
+                    <button onclick="clearTimerHistory()" style="margin-top:10px;">🗑️ Limpar</button>
+                </div>
+
+                <div class="time-section">
+                    <div class="time-section-title">🧮 CALCULADORA DE TEMPO</div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                        <input type="time" id="timeFrom" value="09:00" style="flex:1;">
+                        <span>até</span>
+                        <input type="time" id="timeTo" value="17:00" style="flex:1;">
+                        <button onclick="calculateTimeDifference()">Calcular</button>
+                    </div>
+                    <div id="timeDifferenceResult" class="result-box" style="margin-top:10px;">📊 Duração: --</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LANTERNA -->
+        <section id="flashlight">
+            <div class="card">
+                <h2>🔦 Lanterna Elite</h2>
+                <div class="flashlight-premium">
+                    <button id="flashlightBtn" class="flashlight-btn-premium">💡</button>
+                    <div class="flashlight-status" id="flashlightStatus">Desligada</div>
+                    <div class="battery-card" style="margin-top:20px; padding:15px; background:rgba(0,0,0,0.2); border-radius:28px;">
+                        <div>🔋 Status da Bateria</div>
+                        <div id="batteryLevel" style="font-size:1.5rem; font-weight:bold;">--%</div>
+                        <div id="batteryWarning"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CLIMA -->
+        <section id="weather">
+            <div class="card">
+                <h2>☁️ Clima Agora</h2>
+                <input type="text" id="cityWeather" placeholder="Cidade, estado" value="São Paulo">
+                <button class="btn-gold" onclick="getWeatherWithImage()">Buscar Previsão</button>
+                <div id="weatherText" class="result-box">🌡️ Toque para consultar</div>
+            </div>
+        </section>
+
+        <!-- FINANÇAS -->
+        <section id="finance">
+            <div class="card">
+                <h2>💰 Nexify Finance</h2>
+                <div class="finance-nav">
+                    <button id="finDashBtn" class="active-fin" onclick="showFinanceTab('dashboard')">Resumo</button>
+                    <button id="finBancosBtn" onclick="showFinanceTab('bancos')">Bancos</button>
+                    <button id="finCartoesBtn" onclick="showFinanceTab('cartoes')">Cartões</button>
+                    <button id="finTransBtn" onclick="showFinanceTab('transacoes')">Mov.</button>
+                </div>
+                <div id="dashboard">
+                    <div class="result-box"><h3>Saldo Total</h3><div id="saldo">R$ 0</div></div>
+                    <div class="result-box"><h3>Receitas</h3><div id="receita">R$ 0</div></div>
+                    <div class="result-box"><h3>Despesas</h3><div id="despesa">R$ 0</div></div>
+                </div>
+                <div id="bancos" class="finance-section" style="display:none;">
+                    <input id="bancoNome" placeholder="Nome do banco"><input id="bancoSaldo" type="number" placeholder="Saldo R$">
+                    <button class="btn-gold" onclick="addBanco()">Adicionar Banco</button>
+                    <div id="listaBancos"></div>
+                </div>
+                <div id="cartoes" class="finance-section" style="display:none;">
+                    <input id="cartaoNome" placeholder="Nome do cartão"><input id="cartaoLimite" type="number" placeholder="Limite R$">
+                    <button class="btn-gold" onclick="addCartao()">Adicionar Cartão</button>
+                    <div id="listaCartoes"></div>
+                </div>
+                <div id="transacoes" class="finance-section" style="display:none;">
+                    <input id="desc" placeholder="Descrição"><input id="valor" type="number" placeholder="Valor R$">
+                    <select id="tipo"><option value="receita">Receita +</option><option value="despesa">Despesa -</option></select>
+                    <button class="btn-gold" onclick="addTransacao()">Registrar</button>
+                    <div id="listaTransacoes"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <nav class="nav-bar">
+        <div class="nav-item" onclick="selectTab('calc')"><span class="nav-icon">📊</span><span>Calc</span></div>
+        <div class="nav-item" onclick="selectTab('calendar')"><span class="nav-icon">📅</span><span>Eventos</span></div>
+        <div class="nav-item" onclick="selectTab('gym')"><span class="nav-icon">💪</span><span>Treino</span></div>
+        <div class="nav-item" onclick="selectTab('timer')"><span class="nav-icon">⏱️</span><span>Tempo</span></div>
+        <div class="nav-item" onclick="selectTab('compass')"><span class="nav-icon">🧭</span><span>Bússola</span></div>
+        <div class="nav-item" onclick="selectTab('currency')"><span class="nav-icon">💱</span><span>Moedas</span></div>
+        <div class="nav-item" onclick="selectTab('flashlight')"><span class="nav-icon">🔦</span><span>Lanter</span></div>
+        <div class="nav-item" onclick="selectTab('weather')"><span class="nav-icon">☁️</span><span>Clima</span></div>
+        <div class="nav-item" onclick="selectTab('finance')"><span class="nav-icon">💰</span><span>Finan</span></div>
+    </nav>
+
+    <script>
+        // ========== VARIÁVEIS GLOBAIS ==========
+        let calcCurrentVal = '0', calcPrevVal = '', calcOperator = null, calcShouldReset = false;
+        let calcMemory = 0;
+        let calcHistory = JSON.parse(localStorage.getItem('calcHistory') || '[]');
+
+        // TIMERS ATIVOS PARA DESCANSO
+        let activeRestTimers = {};
+
+        // ========== FUNÇÕES DA CALCULADORA ==========
+        function updateCalcDisplay() {
+            const basicDisplay = document.getElementById('basicDisplay');
+            const sciDisplay = document.getElementById('sciDisplayCalc');
+            if (basicDisplay) basicDisplay.innerText = formatNumber(calcCurrentVal);
+            if (sciDisplay) sciDisplay.innerText = formatNumber(calcCurrentVal);
+        }
+
+        function formatNumber(num) {
+            if (num === 'Erro') return 'Erro';
+            let n = parseFloat(num);
+            if (isNaN(n)) return num;
+            if (Math.abs(n) > 1e12 || (Math.abs(n) < 1e-8 && n !== 0)) {
+                return n.toExponential(8);
+            }
+            return n.toLocaleString('pt-BR', { maximumFractionDigits: 10 });
+        }
+
+        function addToHistory(expression, result) {
+            calcHistory.unshift({ expr: expression, res: result, date: new Date().toLocaleString() });
+            if (calcHistory.length > 30) calcHistory.pop();
+            localStorage.setItem('calcHistory', JSON.stringify(calcHistory));
+            renderCalcHistory();
+        }
+
+        function renderCalcHistory() {
+            const container = document.getElementById('calcHistory');
+            if (container) {
+                if (calcHistory.length === 0) {
+                    container.innerHTML = '<div style="text-align:center; opacity:0.6;">Histórico de cálculos</div>';
+                } else {
+                    container.innerHTML = calcHistory.map(h => `
+                        <div class="calc-history-item" onclick="useHistoryResult('${h.res}')">
+                            <span>${h.expr}</span>
+                            <span style="color:var(--gold-primary)">= ${h.res}</span>
+                        </div>
+                    `).join('');
+                }
+            }
+        }
+
+        function useHistoryResult(result) {
+            calcCurrentVal = result.toString();
+            calcPrevVal = '';
+            calcOperator = null;
+            calcShouldReset = true;
+            updateCalcDisplay();
+        }
+
+        function copyResult() {
+            const result = document.querySelector('.calc-display')?.innerText || calcCurrentVal;
+            navigator.clipboard.writeText(result.replace(/\./g, '').replace(',', '.'));
+            alert('✅ Resultado copiado!');
+        }
+
+        function calcAddNumber(num) {
+            if (calcCurrentVal === '0' || calcShouldReset) {
+                calcCurrentVal = num === '.' ? '0.' : num;
+                calcShouldReset = false;
+            } else {
+                if (num === '.' && calcCurrentVal.includes('.')) return;
+                calcCurrentVal += num;
+            }
+            updateCalcDisplay();
+        }
+
+        function calcSetOperator(op) {
+            if (calcOperator !== null) calcSolve();
+            calcPrevVal = calcCurrentVal;
+            calcOperator = op;
+            calcShouldReset = true;
+        }
+
+        function calcClear() {
+            calcCurrentVal = '0';
+            calcPrevVal = '';
+            calcOperator = null;
+            calcShouldReset = false;
+            updateCalcDisplay();
+        }
+
+        function calcBackspace() {
+            if (calcCurrentVal.length > 1) {
+                calcCurrentVal = calcCurrentVal.slice(0, -1);
+            } else {
+                calcCurrentVal = '0';
+            }
+            updateCalcDisplay();
+        }
+
+        function calcChangeSign() {
+            calcCurrentVal = (parseFloat(calcCurrentVal) * -1).toString();
+            updateCalcDisplay();
+        }
+
+        function calcPercentage() {
+            calcCurrentVal = (parseFloat(calcCurrentVal) / 100).toString();
+            updateCalcDisplay();
+        }
+
+        function calcSolve() {
+            if (calcOperator === null || calcShouldReset) return;
+            const a = parseFloat(calcPrevVal);
+            const b = parseFloat(calcCurrentVal);
+            let result;
+            switch(calcOperator) {
+                case '+': result = a + b; break;
+                case '-': result = a - b; break;
+                case '*': result = a * b; break;
+                case '/': result = b === 0 ? NaN : a / b; break;
+                default: return;
+            }
+            const expr = `${formatNumber(calcPrevVal)} ${calcOperator === '*' ? '×' : calcOperator} ${formatNumber(calcCurrentVal)}`;
+            calcCurrentVal = (isNaN(result) || !isFinite(result)) ? "Erro" : result.toString();
+            calcOperator = null;
+            calcShouldReset = true;
+            updateCalcDisplay();
+            addToHistory(expr, formatNumber(calcCurrentVal));
+        }
+
+        function memoryAdd() { calcMemory += parseFloat(calcCurrentVal); alert(`M+ : ${calcMemory.toFixed(2)}`); }
+        function memorySubtract() { calcMemory -= parseFloat(calcCurrentVal); alert(`M- : ${calcMemory.toFixed(2)}`); }
+        function memoryRecall() { calcCurrentVal = calcMemory.toString(); updateCalcDisplay(); calcShouldReset = true; }
+        function memoryClear() { calcMemory = 0; alert('Memória zerada'); }
+
+        function calcScientific(func) {
+            let val = parseFloat(calcCurrentVal);
+            if (isNaN(val)) val = 0;
+            let result;
+            const operations = {
+                sin: () => Math.sin(val * Math.PI / 180),
+                cos: () => Math.cos(val * Math.PI / 180),
+                tan: () => Math.tan(val * Math.PI / 180),
+                asin: () => Math.asin(val) * 180 / Math.PI,
+                acos: () => Math.acos(val) * 180 / Math.PI,
+                atan: () => Math.atan(val) * 180 / Math.PI,
+                sqrt: () => Math.sqrt(val),
+                log: () => Math.log10(val),
+                ln: () => Math.log(val),
+                exp: () => Math.exp(val),
+                pow2: () => Math.pow(val, 2),
+                pow3: () => Math.pow(val, 3),
+                pi: () => Math.PI,
+                e: () => Math.E,
+                fact: () => {
+                    if (val < 0 || val > 170) return NaN;
+                    let f = 1;
+                    for (let i = 2; i <= val; i++) f *= i;
+                    return f;
+                },
+                recip: () => 1 / val,
+                abs: () => Math.abs(val)
+            };
+            result = operations[func]?.();
+            if (result !== undefined && !isNaN(result)) {
+                calcCurrentVal = result.toString();
+                calcShouldReset = true;
+                updateCalcDisplay();
+                addToHistory(`${func}(${val})`, formatNumber(calcCurrentVal));
+            } else {
+                alert('Erro no cálculo');
+            }
+        }
+
+        // Funções financeiras
+        function calcularJurosSimples() {
+            const capital = parseFloat(document.getElementById('jurosCapital')?.value);
+            const taxa = parseFloat(document.getElementById('jurosTaxa')?.value);
+            const tempo = parseFloat(document.getElementById('jurosTempo')?.value);
+            if (isNaN(capital) || isNaN(taxa) || isNaN(tempo)) {
+                document.getElementById('jurosSimplesResult').innerHTML = '❌ Preencha todos os campos';
+                return;
+            }
+            const juros = capital * (taxa / 100) * tempo;
+            const montante = capital + juros;
+            document.getElementById('jurosSimplesResult').innerHTML = `
+                💰 Juros: R$ ${juros.toFixed(2)}<br>
+                💵 Montante: R$ ${montante.toFixed(2)}
+            `;
+        }
+
+        function calcularJurosCompostos() {
+            const capital = parseFloat(document.getElementById('compostoCapital')?.value);
+            const taxa = parseFloat(document.getElementById('compostoTaxa')?.value);
+            const tempo = parseFloat(document.getElementById('compostoTempo')?.value);
+            if (isNaN(capital) || isNaN(taxa) || isNaN(tempo)) {
+                document.getElementById('jurosCompostosResult').innerHTML = '❌ Preencha todos os campos';
+                return;
+            }
+            const montante = capital * Math.pow(1 + (taxa / 100), tempo);
+            const juros = montante - capital;
+            document.getElementById('jurosCompostosResult').innerHTML = `
+                💰 Juros: R$ ${juros.toFixed(2)}<br>
+                💵 Montante: R$ ${montante.toFixed(2)}
+            `;
+        }
+
+        function calcularParcelas() {
+            const valor = parseFloat(document.getElementById('parcelaValor')?.value);
+            const parcelas = parseFloat(document.getElementById('parcelaNumero')?.value);
+            const juros = parseFloat(document.getElementById('parcelaJuros')?.value);
+            if (isNaN(valor) || isNaN(parcelas) || isNaN(juros)) {
+                document.getElementById('parcelasResult').innerHTML = '❌ Preencha todos os campos';
+                return;
+            }
+            const taxaMes = juros / 100;
+            const parcela = valor * (taxaMes * Math.pow(1 + taxaMes, parcelas)) / (Math.pow(1 + taxaMes, parcelas) - 1);
+            const total = parcela * parcelas;
+            document.getElementById('parcelasResult').innerHTML = `
+                📋 Valor da parcela: R$ ${parcela.toFixed(2)}<br>
+                💰 Total pago: R$ ${total.toFixed(2)}<br>
+                📈 Juros totais: R$ ${(total - valor).toFixed(2)}
+            `;
+        }
+
+        function calcularDesconto() {
+            const original = parseFloat(document.getElementById('descontoOriginal')?.value);
+            const percent = parseFloat(document.getElementById('descontoPercent')?.value);
+            if (isNaN(original) || isNaN(percent)) {
+                document.getElementById('descontoResult').innerHTML = '❌ Preencha todos os campos';
+                return;
+            }
+            const desconto = original * (percent / 100);
+            const final = original - desconto;
+            document.getElementById('descontoResult').innerHTML = `
+                🏷️ Desconto: R$ ${desconto.toFixed(2)}<br>
+                💵 Preço final: R$ ${final.toFixed(2)}
+            `;
+        }
+
+        function calcularTaxaEquivalente() {
+            let taxa = parseFloat(document.getElementById('taxaOriginal')?.value);
+            const origem = document.getElementById('periodoOrigem')?.value;
+            const destino = document.getElementById('periodoDestino')?.value;
+            if (isNaN(taxa)) {
+                document.getElementById('taxaEquivalenteResult').innerHTML = '❌ Informe a taxa';
+                return;
+            }
+            taxa = taxa / 100;
+            let taxaEquivalente;
+            if (origem === 'mes' && destino === 'ano') {
+                taxaEquivalente = Math.pow(1 + taxa, 12) - 1;
+            } else if (origem === 'ano' && destino === 'mes') {
+                taxaEquivalente = Math.pow(1 + taxa, 1/12) - 1;
+            } else {
+                taxaEquivalente = taxa;
+            }
+            document.getElementById('taxaEquivalenteResult').innerHTML = `
+                📊 Taxa equivalente: ${(taxaEquivalente * 100).toFixed(4)}% ao ${destino === 'mes' ? 'mês' : 'ano'}
+            `;
+        }
+
+        function calcularIMC() {
+            const peso = parseFloat(document.getElementById('imcPeso')?.value);
+            const altura = parseFloat(document.getElementById('imcAltura')?.value);
+            if (isNaN(peso) || isNaN(altura) || altura === 0) {
+                document.getElementById('imcResult').innerHTML = '❌ Preencha todos os campos';
+                return;
+            }
+            const imc = peso / (altura * altura);
+            let classificacao = '';
+            if (imc < 18.5) classificacao = 'Abaixo do peso';
+            else if (imc < 25) classificacao = 'Peso normal';
+            else if (imc < 30) classificacao = 'Sobrepeso';
+            else if (imc < 35) classificacao = 'Obesidade grau I';
+            else if (imc < 40) classificacao = 'Obesidade grau II';
+            else classificacao = 'Obesidade grau III';
+            document.getElementById('imcResult').innerHTML = `
+                📊 IMC: ${imc.toFixed(2)}<br>
+                🏷️ Classificação: ${classificacao}
+            `;
+        }
+
+        function calcularCalorias() {
+            const tipo = document.getElementById('atividadeTipo')?.value;
+            const tempo = parseFloat(document.getElementById('atividadeTempo')?.value);
+            if (isNaN(tempo)) {
+                document.getElementById('caloriasResult').innerHTML = '❌ Informe o tempo';
+                return;
+            }
+            const caloriasPorHora = { correr: 600, caminhar: 300, natacao: 500, musculacao: 400, ciclismo: 450 };
+            const calorias = (caloriasPorHora[tipo] * tempo) / 60;
+            const nomes = { correr: 'Corrida', caminhar: 'Caminhada', natacao: 'Natação', musculacao: 'Musculação', ciclismo: 'Ciclismo' };
+            document.getElementById('caloriasResult').innerHTML = `🔥 ${nomes[tipo]}: ${calorias.toFixed(0)} calorias queimadas`;
+        }
+
+        function calcularTMB() {
+            const genero = document.getElementById('tmbGenero')?.value;
+            const peso = parseFloat(document.getElementById('tmbPeso')?.value);
+            const altura = parseFloat(document.getElementById('tmbAltura')?.value);
+            const idade = parseFloat(document.getElementById('tmbIdade')?.value);
+            if (isNaN(peso) || isNaN(altura) || isNaN(idade)) {
+                document.getElementById('tmbResult').innerHTML = '❌ Preencha todos os campos';
+                return;
+            }
+            let tmb;
+            if (genero === 'masculino') {
+                tmb = 66 + (13.7 * peso) + (5 * altura) - (6.8 * idade);
+            } else {
+                tmb = 655 + (9.6 * peso) + (1.8 * altura) - (4.7 * idade);
+            }
+            document.getElementById('tmbResult').innerHTML = `
+                🔥 TMB: ${tmb.toFixed(0)} kcal/dia<br>
+                📊 Para emagrecer: ${(tmb - 500).toFixed(0)} kcal/dia<br>
+                📈 Para ganhar peso: ${(tmb + 500).toFixed(0)} kcal/dia
+            `;
+        }
+
+        // Conversor
+        const unidades = {
+            comprimento: { mm: 0.001, cm: 0.01, m: 1, km: 1000, in: 0.0254, ft: 0.3048, yd: 0.9144, mi: 1609.34 },
+            massa: { mg: 0.001, g: 1, kg: 1000, lb: 453.592, oz: 28.3495 },
+            temperatura: { celsius: 1, fahrenheit: 2, kelvin: 3 }
+        };
+
+        function atualizarOpcoesUnidades() {
+            const categoria = document.getElementById('unidadeCategoria')?.value;
+            const deSelect = document.getElementById('unidadeDe');
+            const paraSelect = document.getElementById('unidadePara');
+            if (!deSelect || !paraSelect) return;
+            
+            const opcoes = Object.keys(unidades[categoria]);
+            deSelect.innerHTML = '';
+            paraSelect.innerHTML = '';
+            opcoes.forEach(opt => {
+                deSelect.add(new Option(opt, opt));
+                paraSelect.add(new Option(opt, opt));
+            });
+        }
+
+        function converterUnidadesMelhorado() {
+            const valor = parseFloat(document.getElementById('valorUnidade')?.value);
+            const categoria = document.getElementById('unidadeCategoria')?.value;
+            const de = document.getElementById('unidadeDe')?.value;
+            const para = document.getElementById('unidadePara')?.value;
+            
+            if (isNaN(valor)) {
+                document.getElementById('unidadeResult').innerHTML = '❌ Informe um valor';
+                return;
+            }
+            
+            let resultado;
+            if (categoria === 'temperatura') {
+                let celsius;
+                if (de === 'celsius') celsius = valor;
+                else if (de === 'fahrenheit') celsius = (valor - 32) * 5/9;
+                else celsius = valor - 273.15;
+                
+                if (para === 'celsius') resultado = celsius;
+                else if (para === 'fahrenheit') resultado = celsius * 9/5 + 32;
+                else resultado = celsius + 273.15;
+            } else {
+                const emMetros = valor * unidades[categoria][de];
+                resultado = emMetros / unidades[categoria][para];
+            }
+            
+            document.getElementById('unidadeResult').innerHTML = `${valor} ${de} = ${resultado.toFixed(6)} ${para}`;
+        }
+
+        function converterArmazenamento() {
+            const valor = parseFloat(document.getElementById('storageValue')?.value);
+            const de = document.getElementById('storageFrom')?.value;
+            const para = document.getElementById('storageTo')?.value;
+            if (isNaN(valor)) {
+                document.getElementById('storageResult').innerHTML = '❌ Informe um valor';
+                return;
+            }
+            const unidadesStorage = { b: 1, kb: 1024, mb: 1048576, gb: 1073741824, tb: 1099511627776 };
+            const emBytes = valor * unidadesStorage[de];
+            const resultado = emBytes / unidadesStorage[para];
+            document.getElementById('storageResult').innerHTML = `${valor} ${de.toUpperCase()} = ${resultado.toFixed(4)} ${para.toUpperCase()}`;
+        }
+
+        function converterBase() {
+            const valor = document.getElementById('baseValor')?.value;
+            const de = document.getElementById('baseDe')?.value;
+            const para = document.getElementById('basePara')?.value;
+            if (!valor) {
+                document.getElementById('baseResult').innerHTML = '❌ Informe um valor';
+                return;
+            }
+            let decimal;
+            try {
+                if (de === 'dec') decimal = parseInt(valor, 10);
+                else if (de === 'bin') decimal = parseInt(valor, 2);
+                else if (de === 'oct') decimal = parseInt(valor, 8);
+                else decimal = parseInt(valor, 16);
+                if (isNaN(decimal)) throw new Error();
+            } catch(e) {
+                document.getElementById('baseResult').innerHTML = '❌ Valor inválido para a base selecionada';
+                return;
+            }
+            let resultado;
+            if (para === 'dec') resultado = decimal.toString();
+            else if (para === 'bin') resultado = decimal.toString(2);
+            else if (para === 'oct') resultado = decimal.toString(8);
+            else resultado = decimal.toString(16).toUpperCase();
+            document.getElementById('baseResult').innerHTML = `${valor} (${de}) = ${resultado} (${para})`;
+        }
+
+        function calcularDiferencaDatas() {
+            const inicio = new Date(document.getElementById('dataInicio')?.value);
+            const fim = new Date(document.getElementById('dataFim')?.value);
+            if (isNaN(inicio) || isNaN(fim)) {
+                document.getElementById('diferencaDataResult').innerHTML = '❌ Selecione as datas';
+                return;
+            }
+            const diff = Math.abs(fim - inicio);
+            const dias = Math.ceil(diff / (1000 * 60 * 60 * 24));
+            const meses = Math.floor(dias / 30);
+            const anos = Math.floor(dias / 365);
+            document.getElementById('diferencaDataResult').innerHTML = `
+                📅 Diferença: ${dias} dias<br>
+                📆 Aproximadamente: ${meses} meses ou ${anos} anos
+            `;
+        }
+
+        function calcularIdade() {
+            const nascimento = new Date(document.getElementById('dataNascimento')?.value);
+            const hoje = new Date();
+            if (isNaN(nascimento)) {
+                document.getElementById('idadeResult').innerHTML = '❌ Selecione sua data de nascimento';
+                return;
+            }
+            let idade = hoje.getFullYear() - nascimento.getFullYear();
+            const mes = hoje.getMonth() - nascimento.getMonth();
+            if (mes < 0 || (mes === 0 && hoje.getDate() < nascimento.getDate())) idade--;
+            document.getElementById('idadeResult').innerHTML = `🎂 Você tem ${idade} anos`;
+        }
+
+        function adicionarDias() {
+            const dataBase = new Date(document.getElementById('dataBase')?.value);
+            const dias = parseInt(document.getElementById('diasAdicionar')?.value);
+            if (isNaN(dataBase) || isNaN(dias)) {
+                document.getElementById('adicionarDiasResult').innerHTML = '❌ Preencha os campos';
+                return;
+            }
+            const novaData = new Date(dataBase);
+            novaData.setDate(dataBase.getDate() + dias);
+            document.getElementById('adicionarDiasResult').innerHTML = `📅 ${dias} dias depois: ${novaData.toLocaleDateString('pt-BR')}`;
+        }
+
+        function resolverEquacao2grau() {
+            const a = parseFloat(document.getElementById('eqA')?.value);
+            const b = parseFloat(document.getElementById('eqB')?.value);
+            const c = parseFloat(document.getElementById('eqC')?.value);
+            if (isNaN(a) || isNaN(b) || isNaN(c)) {
+                document.getElementById('eq2Result').innerHTML = '❌ Preencha todos os coeficientes';
+                return;
+            }
+            const delta = b * b - 4 * a * c;
+            if (delta < 0) {
+                document.getElementById('eq2Result').innerHTML = '📐 Delta negativo. Raízes complexas.';
+                return;
+            }
+            const x1 = (-b + Math.sqrt(delta)) / (2 * a);
+            const x2 = (-b - Math.sqrt(delta)) / (2 * a);
+            document.getElementById('eq2Result').innerHTML = `
+                📐 Δ = ${delta.toFixed(4)}<br>
+                🔢 x₁ = ${x1.toFixed(4)}<br>
+                🔢 x₂ = ${x2.toFixed(4)}
+            `;
+        }
+
+        function calcularEstatisticas() {
+            const texto = document.getElementById('numerosLista')?.value;
+            if (!texto) {
+                document.getElementById('estatisticasResult').innerHTML = '❌ Digite os números';
+                return;
+            }
+            const numeros = texto.split(',').map(n => parseFloat(n.trim())).filter(n => !isNaN(n));
+            if (numeros.length === 0) {
+                document.getElementById('estatisticasResult').innerHTML = '❌ Números inválidos';
+                return;
+            }
+            const soma = numeros.reduce((a, b) => a + b, 0);
+            const media = soma / numeros.length;
+            numeros.sort((a, b) => a - b);
+            const mediana = numeros.length % 2 === 0 ? (numeros[numeros.length/2 - 1] + numeros[numeros.length/2]) / 2 : numeros[Math.floor(numeros.length/2)];
+            const moda = numeros.reduce((acc, num) => { acc[num] = (acc[num] || 0) + 1; return acc; }, {});
+            let modaValor = null, modaCount = 0;
+            for (let [num, count] of Object.entries(moda)) {
+                if (count > modaCount) { modaCount = count; modaValor = num; }
+            }
+            document.getElementById('estatisticasResult').innerHTML = `
+                📊 Média: ${media.toFixed(2)}<br>
+                📈 Mediana: ${mediana.toFixed(2)}<br>
+                🏷️ Moda: ${modaCount > 1 ? modaValor : 'Amodal'}<br>
+                📉 Total elementos: ${numeros.length}
+            `;
+        }
+
+        function gerarNumeroAleatorio() {
+            const min = parseFloat(document.getElementById('randMin')?.value);
+            const max = parseFloat(document.getElementById('randMax')?.value);
+            if (isNaN(min) || isNaN(max)) {
+                document.getElementById('randomResult').innerHTML = '❌ Informe mínimo e máximo';
+                return;
+            }
+            const aleatorio = min + Math.random() * (max - min);
+            document.getElementById('randomResult').innerHTML = `🎲 Número aleatório: ${aleatorio.toFixed(4)}`;
+        }
+
+        function setCalcPanel(panel) {
+            document.querySelectorAll('.calc-panel').forEach(p => p.classList.remove('active-panel'));
+            const targetPanel = document.getElementById(`${panel}Panel`);
+            if (targetPanel) targetPanel.classList.add('active-panel');
+            
+            document.querySelectorAll('.calc-tab').forEach(t => t.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            
+            if (panel === 'convert') {
+                atualizarOpcoesUnidades();
+            }
+        }
+
+        // Atalhos de teclado
+        document.addEventListener('keydown', (e) => {
+            const activePanel = document.querySelector('.calc-panel.active-panel');
+            if (!activePanel) return;
+            
+            if (e.key >= '0' && e.key <= '9') calcAddNumber(e.key);
+            else if (e.key === '.') calcAddNumber('.');
+            else if (e.key === '+' || e.key === '-' || e.key === '*' || e.key === '/') calcSetOperator(e.key);
+            else if (e.key === 'Enter' || e.key === '=') calcSolve();
+            else if (e.key === 'Escape') calcClear();
+            else if (e.key === '%') calcPercentage();
+            else if (e.key === 'Backspace') calcBackspace();
+        });
+
+        // ========== FUNÇÕES DO TREINO COM TIMER DE DESCANSO ==========
+        const muscleGroups = [
+            { name: "PEITORAL", icon: "🏋️‍♂️", exercises: ["Supino reto 4x12", "Crucifixo 4x10", "Flexão declinada 3x15", "Peck deck 3x12"], imageEmoji: "💪🔥" },
+            { name: "PERNAS (QUADRÍCEPS/GLÚTEOS)", icon: "🦵", exercises: ["Agachamento livre 4x10", "Leg Press 3x12", "Cadeira extensora 4x12", "Afundo 3x12 cada", "Stiff 4x10"], imageEmoji: "🏋️‍♀️🦵" },
+            { name: "COSTAS", icon: "🔱", exercises: ["Puxada frontal 4x10", "Remada curvada 3x12", "Pulley frente 3x10", "Levantamento terra 4x8"], imageEmoji: "💪📐" },
+            { name: "OMBROS & DELTOIDES", icon: "🏔️", exercises: ["Desenvolvimento militar 4x10", "Elevação lateral 3x15", "Remada alta 3x12", "Encolhimento 4x12"], imageEmoji: "🏔️💪" },
+            { name: "BRAÇOS (BÍCEPS/TRÍCEPS)", icon: "💪", exercises: ["Rosca direta 4x12", "Rosca martelo 3x10", "Tríceps corda 3x15", "Supino fechado 3x10", "Mergulho paralelas 3x12"], imageEmoji: "💪🔨" },
+            { name: "CORE / ABDOMINAIS", icon: "🧘", exercises: ["Prancha 3x45s", "Abdominal infra 4x20", "Russo 3x15", "Prancha lateral 3x30s", "Bicicleta 3x20"], imageEmoji: "🧘‍♂️✨" }
+        ];
+
+        function startRestTimer(exerciseId, seconds) {
+            if (activeRestTimers[exerciseId]) {
+                clearInterval(activeRestTimers[exerciseId].interval);
+            }
+            
+            let remaining = seconds;
+            const displaySpan = document.getElementById(`rest_display_${exerciseId}`);
+            const startBtn = document.getElementById(`rest_start_${exerciseId}`);
+            const stopBtn = document.getElementById(`rest_stop_${exerciseId}`);
+            
+            if (!displaySpan) return;
+            
+            displaySpan.innerText = formatRestTime(remaining);
+            
+            const interval = setInterval(() => {
+                if (remaining <= 0) {
+                    clearInterval(interval);
+                    displaySpan.innerText = "⏰ Fim!";
+                    if (navigator.vibrate) navigator.vibrate([500, 200, 500]);
+                    alert("🔔 Tempo de descanso finalizado!");
+                    delete activeRestTimers[exerciseId];
+                    if (startBtn) startBtn.disabled = false;
+                    if (stopBtn) stopBtn.disabled = true;
+                } else {
+                    remaining--;
+                    displaySpan.innerText = formatRestTime(remaining);
+                }
+            }, 1000);
+            
+            activeRestTimers[exerciseId] = { interval, remaining };
+            if (startBtn) startBtn.disabled = true;
+            if (stopBtn) stopBtn.disabled = false;
+        }
+        
+        function stopRestTimer(exerciseId) {
+            if (activeRestTimers[exerciseId]) {
+                clearInterval(activeRestTimers[exerciseId].interval);
+                delete activeRestTimers[exerciseId];
+            }
+            const displaySpan = document.getElementById(`rest_display_${exerciseId}`);
+            if (displaySpan) displaySpan.innerText = "00:00";
+            const startBtn = document.getElementById(`rest_start_${exerciseId}`);
+            const stopBtn = document.getElementById(`rest_stop_${exerciseId}`);
+            if (startBtn) startBtn.disabled = false;
+            if (stopBtn) stopBtn.disabled = true;
+        }
+        
+        function formatRestTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function renderPremiumGym() {
+            const container = document.getElementById('gymPremiumContainer');
+            if (!container) return;
+            container.innerHTML = '';
+            let savedChecks = JSON.parse(localStorage.getItem('nexifyGymChecks')) || {};
+            let savedNotes = JSON.parse(localStorage.getItem('nexifyGymNotes')) || {};
+            let savedRestTimes = JSON.parse(localStorage.getItem('nexifyGymRestTimes')) || {};
+
+            muscleGroups.forEach((group, idxGroup) => {
+                const cardDiv = document.createElement('div');
+                cardDiv.className = 'muscle-group-card';
+                const totalExercises = group.exercises.length;
+                let completedCount = 0;
+                group.exercises.forEach((_, exIdx) => { if (savedChecks[`gym_${idxGroup}_${exIdx}`]) completedCount++; });
+                const progressPercent = (completedCount / totalExercises) * 100;
+
+                const headerDiv = document.createElement('div');
+                headerDiv.className = 'muscle-header';
+                headerDiv.innerHTML = `
+                    <div class="muscle-icon">${group.icon}</div>
+                    <div style="flex:1">
+                        <div class="muscle-title">${group.name}</div>
+                        <div style="font-size:0.7rem; color:var(--gold-primary);">🎯 Exemplo visual: ${group.imageEmoji}</div>
+                        <div class="progress-bar-container"><div class="progress-bar-fill" style="width: ${progressPercent}%;"></div></div>
+                        <div class="progress-text">${completedCount}/${totalExercises} exercícios concluídos</div>
+                    </div>
+                `;
+                cardDiv.appendChild(headerDiv);
+
+                const ul = document.createElement('ul');
+                ul.className = 'exercise-list';
+                group.exercises.forEach((exercise, exIdx) => {
+                    const itemId = `gym_${idxGroup}_${exIdx}`;
+                    const isChecked = savedChecks[itemId] === true;
+                    const noteText = savedNotes[itemId] || '';
+                    
+                    const li = document.createElement('li');
+                    
+                    const chk = document.createElement('input');
+                    chk.type = 'checkbox';
+                    chk.checked = isChecked;
+                    chk.dataset.id = itemId;
+                    chk.addEventListener('change', (e) => {
+                        savedChecks[e.target.dataset.id] = e.target.checked;
+                        localStorage.setItem('nexifyGymChecks', JSON.stringify(savedChecks));
+                        renderPremiumGym();
+                    });
+                    
+                    const imgSpan = document.createElement('div');
+                    imgSpan.className = 'exercise-img-preview';
+                    imgSpan.innerText = group.imageEmoji;
+                    
+                    const textSpan = document.createElement('span');
+                    textSpan.innerText = exercise;
+                    
+                    li.appendChild(chk);
+                    li.appendChild(imgSpan);
+                    li.appendChild(textSpan);
+                    
+                    const notesDiv = document.createElement('div');
+                    notesDiv.className = 'exercise-notes';
+                    notesDiv.innerHTML = `<input type="text" placeholder="📝 Adicionar observação..." value="${noteText.replace(/"/g, '&quot;')}" data-id="${itemId}">`;
+                    const noteInput = notesDiv.querySelector('input');
+                    noteInput.addEventListener('change', (e) => {
+                        savedNotes[e.target.dataset.id] = e.target.value;
+                        localStorage.setItem('nexifyGymNotes', JSON.stringify(savedNotes));
+                    });
+                    li.appendChild(notesDiv);
+                    
+                    const restDiv = document.createElement('div');
+                    restDiv.className = 'rest-timer';
+                    restDiv.innerHTML = `
+                        <span class="rest-label">⏱️ Descanso:</span>
+                        <select class="rest-select" id="rest_select_${itemId}" data-id="${itemId}">
+                            <option value="30">30s</option>
+                            <option value="45">45s</option>
+                            <option value="60" selected>1min</option>
+                            <option value="90">1min30s</option>
+                            <option value="120">2min</option>
+                            <option value="180">3min</option>
+                        </select>
+                        <span class="rest-display" id="rest_display_${itemId}">00:00</span>
+                        <button id="rest_start_${itemId}" data-id="${itemId}">▶ Iniciar</button>
+                        <button id="rest_stop_${itemId}" data-id="${itemId}" disabled>⏹️ Parar</button>
+                    `;
+                    
+                    const selectElem = restDiv.querySelector(`#rest_select_${itemId}`);
+                    if (selectElem && savedRestTimes[itemId]) {
+                        selectElem.value = savedRestTimes[itemId];
+                    }
+                    
+                    if (selectElem) {
+                        selectElem.addEventListener('change', (e) => {
+                            savedRestTimes[e.target.dataset.id] = parseInt(e.target.value);
+                            localStorage.setItem('nexifyGymRestTimes', JSON.stringify(savedRestTimes));
+                        });
+                    }
+                    
+                    const startBtn = restDiv.querySelector(`#rest_start_${itemId}`);
+                    const stopBtn = restDiv.querySelector(`#rest_stop_${itemId}`);
+                    
+                    if (startBtn) {
+                        startBtn.dataset.id = itemId;
+                        startBtn.addEventListener('click', () => {
+                            const select = document.getElementById(`rest_select_${itemId}`);
+                            const seconds = parseInt(select ? select.value : 60);
+                            startRestTimer(itemId, seconds);
+                        });
+                    }
+                    
+                    if (stopBtn) {
+                        stopBtn.dataset.id = itemId;
+                        stopBtn.addEventListener('click', () => {
+                            stopRestTimer(itemId);
+                        });
+                    }
+                    
+                    li.appendChild(restDiv);
+                    ul.appendChild(li);
+                });
+                cardDiv.appendChild(ul);
+                container.appendChild(cardDiv);
+            });
+        }
+
+        function exportGymProgress() {
+            const checks = localStorage.getItem('nexifyGymChecks');
+            const notes = localStorage.getItem('nexifyGymNotes');
+            const restTimes = localStorage.getItem('nexifyGymRestTimes');
+            const data = { 
+                checks: JSON.parse(checks || '{}'), 
+                notes: JSON.parse(notes || '{}'),
+                restTimes: JSON.parse(restTimes || '{}')
+            };
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `nexify_gym_backup_${new Date().toISOString().slice(0,19)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            alert('✅ Progresso exportado!');
+        }
+
+        function importGymProgress() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'application/json';
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    try {
+                        const data = JSON.parse(event.target.result);
+                        if (data.checks) localStorage.setItem('nexifyGymChecks', JSON.stringify(data.checks));
+                        if (data.notes) localStorage.setItem('nexifyGymNotes', JSON.stringify(data.notes));
+                        if (data.restTimes) localStorage.setItem('nexifyGymRestTimes', JSON.stringify(data.restTimes));
+                        renderPremiumGym();
+                        alert('✅ Importado com sucesso!');
+                    } catch (err) { alert('❌ Arquivo inválido'); }
+                };
+                reader.readAsText(file);
+            };
+            input.click();
+        }
+
+        // ========== FUNÇÕES DO CALENDÁRIO ==========
+        let currentYear = new Date().getFullYear(), currentMonth = new Date().getMonth();
+        let currentView = 'month';
+        let events = JSON.parse(localStorage.getItem('nexifyEvents') || '{}');
+        let selectedDateForEvent = null;
+        let tasks = JSON.parse(localStorage.getItem('nexifyTasks') || '[]');
+
+        function renderCalendar() {
+            if (currentView === 'month') renderMonthView();
+            else if (currentView === 'week') renderWeekView();
+            else if (currentView === 'tasks') renderTasksView();
+            updateStats();
+        }
+
+        function renderMonthView() {
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            const monthNames = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+            const monthDisplay = document.getElementById('monthYearDisplay');
+            if (monthDisplay) monthDisplay.innerHTML = `${monthNames[currentMonth]} ${currentYear}`;
+            
+            let html = '';
+            ['D','S','T','Q','Q','S','S'].forEach(d => html += `<div style="color:var(--text-secondary); font-weight:600;">${d}</div>`);
+            let dayCount = 1;
+            for (let i = 0; i < 42; i++) {
+                if (i < firstDay || dayCount > daysInMonth) html += `<div></div>`;
+                else {
+                    const dateKey = `${currentYear}-${String(currentMonth+1).padStart(2,'0')}-${String(dayCount).padStart(2,'0')}`;
+                    const hasEvent = events[dateKey] && events[dateKey].length > 0;
+                    const isToday = (dayCount === new Date().getDate() && currentYear === new Date().getFullYear() && currentMonth === new Date().getMonth());
+                    html += `<div class="calendar-day ${isToday ? 'today' : ''} ${hasEvent ? 'has-event' : ''}" data-day="${dayCount}" data-full="${dateKey}">${dayCount}${hasEvent ? '<div class="event-indicator"></div>' : ''}</div>`;
+                    dayCount++;
+                }
+            }
+            const calendarGrid = document.getElementById('calendarGrid');
+            if (calendarGrid) calendarGrid.innerHTML = html;
+            
+            document.querySelectorAll('.calendar-day[data-day]').forEach(el => {
+                el.onclick = () => {
+                    const full = el.getAttribute('data-full');
+                    selectedDateForEvent = full;
+                    displayEventsForDate(full);
+                    getWeatherForDate(full);
+                    displayTasksForDate(full);
+                    const dateMsg = document.getElementById('selectedDateMsg');
+                    if (dateMsg) dateMsg.innerHTML = `📅 ${el.getAttribute('data-day')}/${currentMonth+1}/${currentYear} - Eventos do dia:`;
+                };
+            });
+        }
+
+        function renderWeekView() {
+            const today = new Date(currentYear, currentMonth, 1);
+            const startOfWeek = new Date(today);
+            startOfWeek.setDate(today.getDate() - today.getDay());
+            
+            let html = '<div style="display:grid; grid-template-columns:repeat(8,1fr); gap:5px;">';
+            html += '<div></div>';
+            const weekDays = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+            weekDays.forEach(d => html += `<div style="text-align:center; font-weight:bold;">${d}</div>`);
+            html += '</div>';
+            
+            for (let hour = 0; hour < 24; hour++) {
+                html += '<div style="display:grid; grid-template-columns:repeat(8,1fr); gap:5px; margin-bottom:5px;">';
+                html += `<div style="font-size:0.7rem;">${hour.toString().padStart(2,'0')}:00</div>`;
+                for (let day = 0; day < 7; day++) {
+                    const currentDate = new Date(startOfWeek);
+                    currentDate.setDate(startOfWeek.getDate() + day);
+                    const dateKey = `${currentDate.getFullYear()}-${String(currentDate.getMonth()+1).padStart(2,'0')}-${String(currentDate.getDate()).padStart(2,'0')}`;
+                    const dayEvents = events[dateKey] || [];
+                    const eventAtHour = dayEvents.find(e => e.time && parseInt(e.time.split(':')[0]) === hour);
+                    html += `<div style="background:${eventAtHour ? 'rgba(230,180,52,0.3)' : 'transparent'}; border-radius:10px; padding:5px; min-height:40px; font-size:0.7rem;">
+                                ${eventAtHour ? `<span title="${eventAtHour.title}">${eventAtHour.title.substring(0,15)}</span>` : ''}
+                            </div>`;
+                }
+                html += '</div>';
+            }
+            const calendarGrid = document.getElementById('calendarGrid');
+            if (calendarGrid) calendarGrid.innerHTML = html;
+            const monthDisplay = document.getElementById('monthYearDisplay');
+            if (monthDisplay) monthDisplay.innerHTML = `Semana de ${startOfWeek.toLocaleDateString()}`;
+        }
+
+        function renderTasksView() {
+            const calendarGrid = document.getElementById('calendarGrid');
+            if (calendarGrid) {
+                calendarGrid.innerHTML = `<div class="task-list" style="grid-column:span 7;"><div id="allTasksList"></div></div>`;
+            }
+            const allTasks = JSON.parse(localStorage.getItem('nexifyTasks') || '[]');
+            const tasksContainer = document.getElementById('allTasksList');
+            if (tasksContainer) {
+                tasksContainer.innerHTML = allTasks.map((task, i) => `
+                    <div class="task-item">
+                        <input type="checkbox" ${task.completed ? 'checked' : ''} onchange="toggleTask(${i})">
+                        <span style="${task.completed ? 'text-decoration:line-through; opacity:0.6' : ''}">${task.text}</span>
+                        <button class="delete-btn" onclick="deleteTask(${i})">🗑️</button>
+                    </div>
+                `).join('') || '<div style="opacity:0.6;">Nenhuma tarefa</div>';
+            }
+            const monthDisplay = document.getElementById('monthYearDisplay');
+            if (monthDisplay) monthDisplay.innerHTML = `Lista de Tarefas`;
+        }
+
+        function displayEventsForDate(dateKey) {
+            const dayEvents = events[dateKey] || [];
+            const searchTerm = document.getElementById('searchEvents')?.value.toLowerCase() || '';
+            const filteredEvents = dayEvents.filter(e => e.title.toLowerCase().includes(searchTerm) || (e.notes && e.notes.toLowerCase().includes(searchTerm)));
+            const container = document.getElementById('eventsList');
+            if (container) {
+                if (filteredEvents.length === 0) {
+                    container.innerHTML = '<div style="opacity:0.6; text-align:center;">Nenhum evento para esta data</div>';
+                } else {
+                    container.innerHTML = filteredEvents.map((event, idx) => {
+                        const categoryClass = `category-${event.category || 'personal'}`;
+                        const priorityClass = `priority-${event.priority || 'medium'}`;
+                        const categoryNames = { work: '💼 Trabalho', personal: '🏠 Pessoal', health: '💚 Saúde', study: '📚 Estudo', leisure: '🎮 Lazer' };
+                        return `<div class="event-item ${priorityClass}">
+                            <div class="event-title">
+                                <span><span class="event-category ${categoryClass}">${categoryNames[event.category] || '🏠 Pessoal'}</span> <strong>${event.title}</strong></span>
+                                <button class="delete-btn" onclick="deleteEvent('${dateKey}', ${idx})">🗑️</button>
+                            </div>
+                            <div class="event-details">
+                                ${event.time ? `<span>⏰ ${event.time}</span>` : ''}
+                                ${event.recurrence && event.recurrence !== 'none' ? `<span>🔄 ${event.recurrence}</span>` : ''}
+                                ${event.reminder ? `<span>🔔 Lembrar ${event.reminder}min antes</span>` : ''}
+                                ${event.notes ? `<span>📝 ${event.notes}</span>` : ''}
+                            </div>
+                        </div>`;
+                    }).join('');
+                }
+            }
+        }
+
+        function getWeatherForDate(dateKey) {
+            const weatherDiv = document.getElementById('weatherForDate');
+            if (weatherDiv) weatherDiv.innerHTML = `🌤️ Clique na aba Clima para ver a previsão completa`;
+        }
+
+        function displayTasksForDate(dateKey) {
+            const tasksContainer = document.getElementById('taskList');
+            const dayTasks = tasks.filter(t => t.date === dateKey);
+            if (tasksContainer) {
+                tasksContainer.innerHTML = dayTasks.map((task, i) => `
+                    <div class="task-item">
+                        <input type="checkbox" ${task.completed ? 'checked' : ''} onchange="toggleTaskById('${dateKey}', ${i})">
+                        <span style="${task.completed ? 'text-decoration:line-through; opacity:0.6' : ''}">${task.text}</span>
+                        <button class="delete-btn" onclick="deleteTaskById('${dateKey}', ${i})">🗑️</button>
+                    </div>
+                `).join('') || '<div style="opacity:0.6;">Nenhuma tarefa para este dia</div>';
+            }
+        }
+
+        function addEvent() {
+            if (!selectedDateForEvent) { alert("Selecione uma data no calendário primeiro!"); return; }
+            const title = document.getElementById('eventTitle')?.value.trim();
+            if (!title) { alert("Digite um título para o evento"); return; }
+            
+            const event = {
+                title: title,
+                category: document.getElementById('eventCategory')?.value || 'personal',
+                priority: document.getElementById('eventPriority')?.value || 'medium',
+                time: document.getElementById('eventTime')?.value || '',
+                recurrence: document.getElementById('eventRecurrence')?.value || 'none',
+                reminder: parseInt(document.getElementById('eventReminder')?.value) || 0,
+                notes: document.getElementById('eventNotes')?.value || ''
+            };
+            
+            if (!events[selectedDateForEvent]) events[selectedDateForEvent] = [];
+            events[selectedDateForEvent].push(event);
+            localStorage.setItem('nexifyEvents', JSON.stringify(events));
+            
+            if (event.reminder > 0 && event.time) {
+                const [hours, minutes] = event.time.split(':');
+                const eventDateTime = new Date(selectedDateForEvent + 'T' + event.time);
+                const reminderTime = new Date(eventDateTime.getTime() - event.reminder * 60000);
+                const now = new Date();
+                if (reminderTime > now) {
+                    setTimeout(() => alert(`🔔 LEMBRETE: ${event.title} em ${event.reminder} minutos!`), reminderTime.getTime() - now.getTime());
+                }
+            }
+            
+            if (event.recurrence !== 'none') addRecurringEvents(selectedDateForEvent, event);
+            
+            document.getElementById('eventTitle').value = '';
+            document.getElementById('eventTime').value = '';
+            document.getElementById('eventNotes').value = '';
+            renderCalendar();
+            displayEventsForDate(selectedDateForEvent);
+            alert(`Evento "${title}" adicionado!`);
+        }
+
+        function addRecurringEvents(startDate, event) {
+            const start = new Date(startDate);
+            const intervals = { daily: 1, weekly: 7, monthly: 30, yearly: 365 };
+            const interval = intervals[event.recurrence];
+            if (!interval) return;
+            for (let i = 1; i <= 12; i++) {
+                const nextDate = new Date(start);
+                nextDate.setDate(start.getDate() + interval * i);
+                const dateKey = `${nextDate.getFullYear()}-${String(nextDate.getMonth()+1).padStart(2,'0')}-${String(nextDate.getDate()).padStart(2,'0')}`;
+                if (!events[dateKey]) events[dateKey] = [];
+                events[dateKey].push({ ...event, recurrence: 'none' });
+            }
+            localStorage.setItem('nexifyEvents', JSON.stringify(events));
+        }
+
+        function deleteEvent(dateKey, eventIdx) {
+            if (confirm('Remover este evento?')) {
+                events[dateKey].splice(eventIdx, 1);
+                if (events[dateKey].length === 0) delete events[dateKey];
+                localStorage.setItem('nexifyEvents', JSON.stringify(events));
+                renderCalendar();
+                displayEventsForDate(dateKey);
+            }
+        }
+
+        function exportEvents() {
+            const data = { events, tasks };
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `nexify_calendar_backup_${new Date().toISOString().slice(0,19)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            alert('✅ Eventos exportados!');
+        }
+
+        function importEvents() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'application/json';
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    try {
+                        const data = JSON.parse(event.target.result);
+                        if (data.events) { events = data.events; localStorage.setItem('nexifyEvents', JSON.stringify(events)); }
+                        if (data.tasks) { tasks = data.tasks; localStorage.setItem('nexifyTasks', JSON.stringify(tasks)); }
+                        renderCalendar();
+                        alert('✅ Importado com sucesso!');
+                    } catch (err) { alert('❌ Arquivo inválido'); }
+                };
+                reader.readAsText(file);
+            };
+            input.click();
+        }
+
+        function addTask() {
+            const taskText = document.getElementById('newTask')?.value.trim();
+            if (!taskText) return;
+            if (!selectedDateForEvent) { alert("Selecione uma data primeiro!"); return; }
+            tasks.push({ text: taskText, completed: false, date: selectedDateForEvent });
+            localStorage.setItem('nexifyTasks', JSON.stringify(tasks));
+            document.getElementById('newTask').value = '';
+            displayTasksForDate(selectedDateForEvent);
+            if (currentView === 'tasks') renderTasksView();
+        }
+
+        function toggleTaskById(dateKey, taskIdx) {
+            const dayTasks = tasks.filter(t => t.date === dateKey);
+            const globalIdx = tasks.findIndex(t => t === dayTasks[taskIdx]);
+            if (globalIdx !== -1) {
+                tasks[globalIdx].completed = !tasks[globalIdx].completed;
+                localStorage.setItem('nexifyTasks', JSON.stringify(tasks));
+                displayTasksForDate(dateKey);
+                if (currentView === 'tasks') renderTasksView();
+            }
+        }
+
+        function deleteTaskById(dateKey, taskIdx) {
+            const dayTasks = tasks.filter(t => t.date === dateKey);
+            const globalIdx = tasks.findIndex(t => t === dayTasks[taskIdx]);
+            if (globalIdx !== -1) {
+                tasks.splice(globalIdx, 1);
+                localStorage.setItem('nexifyTasks', JSON.stringify(tasks));
+                displayTasksForDate(dateKey);
+                if (currentView === 'tasks') renderTasksView();
+            }
+        }
+
+        function toggleTask(idx) {
+            tasks[idx].completed = !tasks[idx].completed;
+            localStorage.setItem('nexifyTasks', JSON.stringify(tasks));
+            renderTasksView();
+        }
+
+        function deleteTask(idx) {
+            tasks.splice(idx, 1);
+            localStorage.setItem('nexifyTasks', JSON.stringify(tasks));
+            renderTasksView();
+        }
+
+        function updateStats() {
+            const totalEvents = Object.values(events).flat().length;
+            const completedTasks = tasks.filter(t => t.completed).length;
+            const pendingTasks = tasks.length - completedTasks;
+            const statsGrid = document.getElementById('statsGrid');
+            if (statsGrid) {
+                statsGrid.innerHTML = `
+                    <div class="stat-card"><div class="stat-number">${totalEvents}</div><div>Eventos</div></div>
+                    <div class="stat-card"><div class="stat-number">${tasks.length}</div><div>Tarefas</div></div>
+                    <div class="stat-card"><div class="stat-number">${completedTasks}</div><div>Concluídas</div></div>
+                    <div class="stat-card"><div class="stat-number">${pendingTasks}</div><div>Pendentes</div></div>
+                `;
+            }
+        }
+
+        function setCalendarView(view) {
+            currentView = view;
+            document.querySelectorAll('.view-btn').forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            renderCalendar();
+        }
+
+        function changeMonth(delta) {
+            if (currentView === 'month') {
+                currentMonth += delta;
+                if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+                if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+                renderCalendar();
+            }
+        }
+
+        function goToToday() {
+            currentYear = new Date().getFullYear();
+            currentMonth = new Date().getMonth();
+            renderCalendar();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('searchEvents');
+            if (searchInput) searchInput.addEventListener('input', () => { if (selectedDateForEvent) displayEventsForDate(selectedDateForEvent); });
+        });
+
+        // ========== FUNÇÕES DA BÚSSOLA MELHORADA ==========
+        let compassActive = false;
+        const needleElem = document.getElementById('compassNeedle');
+        function initCompass() {
+            if (window.DeviceOrientationEvent) {
+                if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+                    DeviceOrientationEvent.requestPermission().then(perm => {
+                        if (perm === 'granted') { window.addEventListener('deviceorientation', handleOrientation); compassActive = true; }
+                        else alert('Permissão necessária');
+                    }).catch(console.error);
+                } else { window.addEventListener('deviceorientationabsolute', handleOrientation); compassActive = true; }
+            } else alert('Bússola não suportada');
+        }
+        function handleOrientation(event) {
+            if (!compassActive) return;
+            let heading = (event.webkitCompassHeading !== undefined) ? event.webkitCompassHeading : (event.alpha !== undefined ? 360 - event.alpha : null);
+            if (heading !== null && !isNaN(heading)) {
+                if (needleElem) needleElem.style.transform = `translate(-50%, -50%) rotate(${heading}deg)`;
+                const compassDegrees = document.getElementById('compassDegrees');
+                const compassDirection = document.getElementById('compassDirection');
+                if (compassDegrees) compassDegrees.innerHTML = `${Math.round(heading)}°`;
+                const directions = ['Norte', 'Nordeste', 'Leste', 'Sudeste', 'Sul', 'Sudoeste', 'Oeste', 'Noroeste'];
+                const index = Math.round(((heading % 360) / 45)) % 8;
+                if (compassDirection) compassDirection.innerHTML = directions[index];
+            }
+        }
+
+        // ========== FUNÇÕES DO TEMPO ==========
+        let startTimeIOS, elapsedTimeIOS = 0, timerIntervalIOS, lapsIOS = [];
+        const stopwatchDisplayIOS = document.getElementById('stopwatchDisplayIOS');
+        const startStopBtnIOS = document.getElementById('startStopBtnIOS');
+        const lapResetBtnIOS = document.getElementById('lapResetBtnIOS');
+        const saveStopwatchBtn = document.getElementById('saveStopwatchBtn');
+        const lapsListIOS = document.getElementById('lapsListIOS');
+
+        function formatStopwatch(ms) {
+            const hours = Math.floor(ms / 3600000);
+            const minutes = Math.floor((ms % 3600000) / 60000);
+            const seconds = Math.floor((ms % 60000) / 1000);
+            const centis = Math.floor((ms % 1000) / 10);
+            return `${hours.toString().padStart(2,'0')}:${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')},${centis.toString().padStart(2,'0')}`;
+        }
+        function updateStopwatch() { if (stopwatchDisplayIOS) stopwatchDisplayIOS.textContent = formatStopwatch(Date.now() - startTimeIOS); }
+        function startStopwatch() { startTimeIOS = Date.now() - elapsedTimeIOS; timerIntervalIOS = setInterval(updateStopwatch, 10); if (startStopBtnIOS) { startStopBtnIOS.textContent = 'Parar'; startStopBtnIOS.classList.add('stop'); } if (lapResetBtnIOS) lapResetBtnIOS.textContent = 'Volta'; }
+        function stopStopwatch() { clearInterval(timerIntervalIOS); if (startStopBtnIOS) { startStopBtnIOS.textContent = 'Iniciar'; startStopBtnIOS.classList.remove('stop'); } if (lapResetBtnIOS) lapResetBtnIOS.textContent = 'Ajustar'; }
+        function resetStopwatch() { elapsedTimeIOS = 0; lapsIOS = []; if (stopwatchDisplayIOS) stopwatchDisplayIOS.textContent = '00:00:00,00'; if (lapsListIOS) lapsListIOS.innerHTML = ''; if (lapResetBtnIOS) lapResetBtnIOS.textContent = 'Volta'; }
+        function recordLapIOS() {
+            const currentLapTime = Date.now() - startTimeIOS;
+            const previousTotal = lapsIOS.length > 0 ? lapsIOS[0].total : 0;
+            lapsIOS.unshift({ number: lapsIOS.length + 1, duration: currentLapTime - previousTotal, total: currentLapTime });
+            if (lapsListIOS) lapsListIOS.innerHTML = lapsIOS.map(lap => `<div class="lap-item"><span>Volta ${lap.number}</span><span>${formatStopwatch(lap.duration)}</span></div>`).join('');
+        }
+        function saveStopwatchTime() {
+            const currentTime = stopwatchDisplayIOS ? stopwatchDisplayIOS.textContent : '00:00:00,00';
+            let timerHistory = JSON.parse(localStorage.getItem('timerHistory') || '[]');
+            timerHistory.unshift({ type: 'Cronômetro', time: currentTime, date: new Date().toLocaleString() });
+            localStorage.setItem('timerHistory', JSON.stringify(timerHistory.slice(0, 50)));
+            updateTimerHistory();
+            alert('✅ Tempo salvo!');
+        }
+        if (startStopBtnIOS) startStopBtnIOS.addEventListener('click', () => { if (startStopBtnIOS.textContent === 'Iniciar') startStopwatch(); else stopStopwatch(); });
+        if (lapResetBtnIOS) lapResetBtnIOS.addEventListener('click', () => { if (startStopBtnIOS && startStopBtnIOS.textContent === 'Parar') recordLapIOS(); else resetStopwatch(); });
+        if (saveStopwatchBtn) saveStopwatchBtn.addEventListener('click', saveStopwatchTime);
+
+        let pomodoroInterval = null, pomodoroSeconds = 25 * 60, pomodoroRunning = false, pomodoroPhase = 'Foco';
+        let pomodoroCycles = parseInt(localStorage.getItem('pomodoroCycles') || '0');
+        
+        function updatePomodoroDisplay() {
+            const display = document.getElementById('pomodoroDisplay');
+            const centerText = document.getElementById('pomodoroCenterText');
+            const mins = Math.floor(pomodoroSeconds / 60);
+            const secs = pomodoroSeconds % 60;
+            const text = `${mins.toString().padStart(2,'0')}:${secs.toString().padStart(2,'0')}`;
+            if (display) display.innerHTML = text;
+            if (centerText) centerText.innerHTML = text;
+            const totalSeconds = pomodoroPhase === 'Foco' ? 25 * 60 : (pomodoroPhase === 'Pausa Curta' ? 5 * 60 : 15 * 60);
+            const progress = pomodoroSeconds / totalSeconds;
+            const circumference = 339.292;
+            const offset = circumference * (1 - progress);
+            const circle = document.querySelector('.progress-ring-circle');
+            if (circle) circle.style.strokeDashoffset = offset;
+        }
+        function setPomodoroPreset(minutes, phase) {
+            pomodoroSeconds = minutes * 60;
+            pomodoroPhase = phase;
+            const phaseDiv = document.getElementById('pomodoroPhase');
+            if (phaseDiv) phaseDiv.innerHTML = phase === 'Foco' ? '🎯 Foco' : (phase === 'Pausa Curta' ? '☕ Pausa Curta' : '🍵 Pausa Longa');
+            updatePomodoroDisplay();
+            if (pomodoroRunning) { clearInterval(pomodoroInterval); pomodoroRunning = false; }
+        }
+        function startPomodoro() {
+            if (pomodoroRunning) return;
+            pomodoroRunning = true;
+            pomodoroInterval = setInterval(() => {
+                if (pomodoroSeconds <= 0) {
+                    clearInterval(pomodoroInterval);
+                    pomodoroRunning = false;
+                    if (navigator.vibrate) navigator.vibrate([500,200,500]);
+                    alert(`🍅 Pomodoro finalizado! ${pomodoroPhase === 'Foco' ? 'Hora da pausa!' : 'Volte ao foco!'}`);
+                    if (pomodoroPhase === 'Foco') {
+                        pomodoroCycles++;
+                        localStorage.setItem('pomodoroCycles', pomodoroCycles);
+                        const cyclesDiv = document.getElementById('pomodoroCycles');
+                        if (cyclesDiv) cyclesDiv.innerHTML = `Ciclos completados: ${pomodoroCycles}`;
+                        setPomodoroPreset(5, 'Pausa Curta');
+                    } else { setPomodoroPreset(25, 'Foco'); }
+                    startPomodoro();
+                } else { pomodoroSeconds--; updatePomodoroDisplay(); }
+            }, 1000);
+        }
+        function pausePomodoro() { if (pomodoroInterval) { clearInterval(pomodoroInterval); pomodoroRunning = false; } }
+        function resetPomodoro() { if (pomodoroInterval) { clearInterval(pomodoroInterval); pomodoroRunning = false; } setPomodoroPreset(25, 'Foco'); }
+        if (document.getElementById('pomodoroCycles')) document.getElementById('pomodoroCycles').innerHTML = `Ciclos completados: ${pomodoroCycles}`;
+
+        let countdownInterval = null, countdownRemaining = 0, countdownRunning = false, countdownRepeat = false;
+        function formatCountdown(seconds) { return `${Math.floor(seconds/3600).toString().padStart(2,'0')}:${Math.floor((seconds%3600)/60).toString().padStart(2,'0')}:${(seconds%60).toString().padStart(2,'0')}`; }
+        function setCountdownPreset(seconds) {
+            const hours = Math.floor(seconds / 3600);
+            const minutes = Math.floor((seconds % 3600) / 60);
+            const secs = seconds % 60;
+            const hoursInput = document.getElementById('countdownHours');
+            const minutesInput = document.getElementById('countdownMinutes');
+            const secondsInput = document.getElementById('countdownSeconds');
+            if (hoursInput) hoursInput.value = hours;
+            if (minutesInput) minutesInput.value = minutes;
+            if (secondsInput) secondsInput.value = secs;
+            resetCountdown();
+        }
+        function startCountdown() {
+            if (countdownRunning) { alert("Timer já rodando!"); return; }
+            const hours = parseInt(document.getElementById('countdownHours')?.value) || 0;
+            const minutes = parseInt(document.getElementById('countdownMinutes')?.value) || 0;
+            const seconds = parseInt(document.getElementById('countdownSeconds')?.value) || 0;
+            const totalSeconds = hours * 3600 + minutes * 60 + seconds;
+            if (totalSeconds <= 0) { alert("Defina um tempo!"); return; }
+            countdownRemaining = totalSeconds;
+            countdownRunning = true;
+            const timerName = document.getElementById('timerName')?.value || "Timer";
+            const display = document.getElementById('countdownDisplay');
+            const msg = document.getElementById('countdownMessage');
+            if (display) display.innerHTML = formatCountdown(countdownRemaining);
+            if (msg) msg.innerHTML = `⏳ ${timerName} em andamento...`;
+            countdownInterval = setInterval(() => {
+                if (countdownRemaining <= 0) {
+                    clearInterval(countdownInterval);
+                    countdownRunning = false;
+                    if (display) display.innerHTML = "00:00:00";
+                    if (msg) msg.innerHTML = "🔔 TEMPO ESGOTADO!";
+                    if (navigator.vibrate) navigator.vibrate([200,100,200,100,200]);
+                    alert(`⏰ Timer "${timerName}" finalizado!`);
+                    let timerHistory = JSON.parse(localStorage.getItem('timerHistory') || '[]');
+                    timerHistory.unshift({ type: 'Timer', name: timerName, duration: formatCountdown(totalSeconds), date: new Date().toLocaleString() });
+                    localStorage.setItem('timerHistory', JSON.stringify(timerHistory.slice(0, 50)));
+                    updateTimerHistory();
+                    if (countdownRepeat) setTimeout(() => startCountdown(), 1000);
+                } else { countdownRemaining--; if (display) display.innerHTML = formatCountdown(countdownRemaining); }
+            }, 1000);
+        }
+        function pauseCountdown() { if (countdownInterval) { clearInterval(countdownInterval); countdownRunning = false; const msg = document.getElementById('countdownMessage'); if (msg) msg.innerHTML = "⏸️ Pausado"; } }
+        function resetCountdown() {
+            if (countdownInterval) { clearInterval(countdownInterval); countdownRunning = false; }
+            const hours = parseInt(document.getElementById('countdownHours')?.value) || 0;
+            const minutes = parseInt(document.getElementById('countdownMinutes')?.value) || 0;
+            const seconds = parseInt(document.getElementById('countdownSeconds')?.value) || 0;
+            const totalSeconds = hours * 3600 + minutes * 60 + seconds;
+            const display = document.getElementById('countdownDisplay');
+            if (display) display.innerHTML = formatCountdown(totalSeconds);
+            const msg = document.getElementById('countdownMessage');
+            if (msg) msg.innerHTML = "";
+        }
+        function repeatCountdown() {
+            countdownRepeat = !countdownRepeat;
+            const repeatBtn = document.getElementById('repeatBtn');
+            if (repeatBtn) {
+                repeatBtn.style.background = countdownRepeat ? 'var(--success)' : '';
+                repeatBtn.innerHTML = countdownRepeat ? '🔁 Repetindo ON' : '🔁 Repetir';
+            }
+        }
+
+        let alarms = JSON.parse(localStorage.getItem('alarms_complete') || '[]');
+        function renderAlarms() {
+            const container = document.getElementById('alarmsList');
+            if (container) {
+                container.innerHTML = alarms.map((a,i) => {
+                    const recurrenceText = a.recurrence === 'once' ? '🔂 Única' : (a.recurrence === 'daily' ? '📅 Diário' : '📆 Semanal');
+                    return `<div class="alarm-item"><span>⏰ ${a.time} - ${a.name || 'Sem nome'}</span><span style="font-size:0.7rem;">${recurrenceText}</span><button class="delete-btn" onclick="deleteAlarm(${i})">🗑️</button></div>`;
+                }).join('') || '<div style="opacity:0.6; text-align:center;">Nenhum alarme cadastrado</div>';
+            }
+        }
+        function addAlarm() {
+            const time = document.getElementById('alarmTime')?.value;
+            const name = document.getElementById('alarmName')?.value || "Alarme";
+            const recurrence = document.getElementById('alarmRecurrence')?.value;
+            if (!time) return alert("Selecione um horário!");
+            alarms.push({ time, name, recurrence, triggered: false, day: recurrence === 'weekly' ? new Date().getDay() : null });
+            localStorage.setItem('alarms_complete', JSON.stringify(alarms));
+            renderAlarms();
+            if (document.getElementById('alarmTime')) document.getElementById('alarmTime').value = '';
+            if (document.getElementById('alarmName')) document.getElementById('alarmName').value = '';
+            alert(`Alarme "${name}" definido para ${time}`);
+        }
+        function deleteAlarm(idx) { alarms.splice(idx,1); localStorage.setItem('alarms_complete', JSON.stringify(alarms)); renderAlarms(); }
+
+        let customCities = JSON.parse(localStorage.getItem('customCities') || '[]');
+        const defaultCities = [{ name: "São Paulo", offset: -3 }, { name: "Nova York", offset: -4 }, { name: "Londres", offset: 0 }, { name: "Paris", offset: 1 }, { name: "Tóquio", offset: 9 }, { name: "Sydney", offset: 10 }, { name: "Los Angeles", offset: -7 }, { name: "Dubai", offset: 4 }];
+        function getCityTime(offset) { const now = new Date(); const utc = now.getTime() + (now.getTimezoneOffset() * 60000); return new Date(utc + (3600000 * offset)); }
+        function updateWorldClocks() {
+            const allCities = [...defaultCities, ...customCities];
+            const grid = document.getElementById('worldClockGrid');
+            if (grid) {
+                grid.innerHTML = allCities.map(city => {
+                    const cityTime = getCityTime(city.offset);
+                    return `<div class="city-clock"><div class="city-name">${city.name}</div><div class="city-time">${cityTime.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}</div><div style="font-size:0.6rem;">UTC ${city.offset >= 0 ? '+' : ''}${city.offset}</div></div>`;
+                }).join('');
+            }
+        }
+        function addCityClock() {
+            const name = document.getElementById('newCityName')?.value;
+            const offset = parseInt(document.getElementById('newCityOffset')?.value);
+            if (!name || isNaN(offset)) return alert("Preencha nome e offset válido!");
+            customCities.push({ name, offset });
+            localStorage.setItem('customCities', JSON.stringify(customCities));
+            document.getElementById('newCityName').value = '';
+            document.getElementById('newCityOffset').value = '';
+            updateWorldClocks();
+            alert(`Cidade ${name} adicionada!`);
+        }
+
+        function updateTimerHistory() {
+            const timerHistory = JSON.parse(localStorage.getItem('timerHistory') || '[]');
+            const container = document.getElementById('timerHistory');
+            if (container && timerHistory.length > 0) {
+                container.innerHTML = timerHistory.slice(0, 20).map(h => `<div class="history-item"><span>${h.type}${h.name ? ': ' + h.name : ''}</span><span>${h.time || h.duration || ''}</span><span style="font-size:0.7rem;">${h.date}</span></div>`).join('');
+            } else if (container) { container.innerHTML = '<div style="text-align:center; opacity:0.6;">Nenhum registro</div>'; }
+        }
+        function clearTimerHistory() { if (confirm('Limpar histórico?')) { localStorage.removeItem('timerHistory'); updateTimerHistory(); alert('✅ Histórico limpo!'); } }
+
+        function calculateTimeDifference() {
+            const fromTime = document.getElementById('timeFrom')?.value;
+            const toTime = document.getElementById('timeTo')?.value;
+            if (!fromTime || !toTime) return;
+            const [fromHour, fromMin] = fromTime.split(':').map(Number);
+            const [toHour, toMin] = toTime.split(':').map(Number);
+            let fromTotal = fromHour * 60 + fromMin;
+            let toTotal = toHour * 60 + toMin;
+            let diff = toTotal - fromTotal;
+            if (diff < 0) diff += 24 * 60;
+            const hours = Math.floor(diff / 60);
+            const minutes = diff % 60;
+            const result = document.getElementById('timeDifferenceResult');
+            if (result) result.innerHTML = `📊 Duração: ${hours} hora(s) e ${minutes} minuto(s)`;
+        }
+
+        function updateClock() { 
+            const now = new Date(); 
+            const timeDisplay = document.getElementById('currentTime');
+            const dateDisplay = document.getElementById('currentDate');
+            if (timeDisplay) timeDisplay.innerHTML = `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}:${now.getSeconds().toString().padStart(2,'0')}`;
+            if (dateDisplay) dateDisplay.innerHTML = now.toLocaleDateString('pt-BR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            checkAlarms(now);
+            updateWorldClocks();
+        }
+        function checkAlarms(now) {
+            const currentTime = `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}`;
+            const currentDay = now.getDay();
+            alarms.forEach(alarm => {
+                let shouldTrigger = false;
+                if (alarm.time === currentTime && !alarm.triggered) {
+                    if (alarm.recurrence === 'once') shouldTrigger = true;
+                    else if (alarm.recurrence === 'daily') shouldTrigger = true;
+                    else if (alarm.recurrence === 'weekly' && alarm.day === currentDay) shouldTrigger = true;
+                    if (shouldTrigger) {
+                        alarm.triggered = true;
+                        alert(`🔔 ALARME: ${alarm.name || 'Sem nome'} - ${alarm.time}`);
+                        if (navigator.vibrate) navigator.vibrate([500,200,500]);
+                        if (alarm.recurrence !== 'once') setTimeout(() => alarm.triggered = false, 60000);
+                    }
+                }
+            });
+            renderAlarms();
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock();
+        renderAlarms();
+        updateTimerHistory();
+        updateWorldClocks();
+
+        // ========== FUNÇÕES DA LANTERNA ==========
+        let flashlightTrack = null, flashlightOn = false;
+        const flashlightBtnElement = document.getElementById('flashlightBtn');
+        const flashlightStatusSpan = document.getElementById('flashlightStatus');
+        async function toggleFlashlight() { 
+            if(!flashlightOn) { 
+                try { 
+                    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }); 
+                    flashlightTrack = stream.getVideoTracks()[0]; 
+                    await flashlightTrack.applyConstraints({ advanced: [{ torch: true }] }); 
+                    flashlightOn = true; 
+                    if (flashlightBtnElement) flashlightBtnElement.classList.add('active');
+                    if (flashlightStatusSpan) flashlightStatusSpan.innerHTML = '💡 Ligada';
+                } catch(e) { alert("Lanterna não suportada"); } 
+            } else { 
+                if(flashlightTrack) { await flashlightTrack.applyConstraints({ advanced: [{ torch: false }] }); flashlightTrack.stop(); flashlightTrack=null; } 
+                flashlightOn=false; 
+                if (flashlightBtnElement) flashlightBtnElement.classList.remove('active');
+                if (flashlightStatusSpan) flashlightStatusSpan.innerHTML = '⚫ Desligada';
+            } 
+        }
+        if (flashlightBtnElement) flashlightBtnElement.addEventListener('click', toggleFlashlight);
+        async function getBatteryInfo() { if('getBattery' in navigator) { const battery = await navigator.getBattery(); const update = () => { const batteryLevelSpan = document.getElementById('batteryLevel'); const batteryWarningSpan = document.getElementById('batteryWarning'); if (batteryLevelSpan) batteryLevelSpan.innerHTML = `${Math.round(battery.level*100)}%`; if (batteryWarningSpan) batteryWarningSpan.innerHTML = battery.level*100 < 20 ? '⚠️ Economia' : '✅ Saudável'; }; update(); battery.addEventListener('levelchange', update); } else { const batteryLevelSpan = document.getElementById('batteryLevel'); if (batteryLevelSpan) batteryLevelSpan.innerHTML = 'N/A'; } }
+        getBatteryInfo();
+
+        // ========== FUNÇÕES DO CLIMA ==========
+        async function getWeatherWithImage() { const city = document.getElementById('cityWeather')?.value.trim() || "São Paulo"; try { const res = await fetch(`https://wttr.in/${encodeURIComponent(city)}?format=j1`); const data = await res.json(); const cur = data.current_condition[0]; const weatherTextDiv = document.getElementById('weatherText'); if (weatherTextDiv) weatherTextDiv.innerHTML = `📍 ${city}<br>🌡️ ${cur.temp_C}°C | ${cur.weatherDesc[0].value}<br>💧 Umidade ${cur.humidity}%`; } catch(e) { const weatherTextDiv = document.getElementById('weatherText'); if (weatherTextDiv) weatherTextDiv.innerHTML = "❌ Erro"; } }
+
+        // ========== FUNÇÕES DAS MOEDAS ==========
+        let rates = {}; 
+        const flagMap = {USD:"🇺🇸", BRL:"🇧🇷", EUR:"🇪🇺", GBP:"🇬🇧", JPY:"🇯🇵", CAD:"🇨🇦", AUD:"🇦🇺", CHF:"🇨🇭", CNY:"🇨🇳", INR:"🇮🇳", MXN:"🇲🇽"};
+        function getFlag(c) { return flagMap[c] || "🏦"; }
+        function updateFlag(t) { const flagEl = document.getElementById(`${t}Flag`); const selectEl = document.getElementById(`${t}Currency`); if (flagEl && selectEl) flagEl.textContent = getFlag(selectEl.value); }
+        async function fetchRates() { 
+            try { 
+                const res = await fetch('https://api.exchangerate-api.com/v4/latest/USD'); 
+                const data = await res.json(); 
+                rates = data.rates; 
+                const currencies = Object.keys(rates).sort(); 
+                const fromSelect = document.getElementById('fromCurrency');
+                const toSelect = document.getElementById('toCurrency');
+                if (fromSelect && toSelect) {
+                    fromSelect.innerHTML = ''; toSelect.innerHTML = ''; 
+                    currencies.slice(0,50).forEach(c => { fromSelect.add(new Option(c,c)); toSelect.add(new Option(c,c)); }); 
+                    fromSelect.value='USD'; toSelect.value='BRL'; 
+                    updateFlag('from'); updateFlag('to');
+                }
+            } catch(e) { console.error(e); } 
+        }
+        async function convertAllCurrencies() { 
+            if(Object.keys(rates).length===0) await fetchRates(); 
+            const amt = parseFloat(document.getElementById('currencyAmount')?.value); 
+            const from = document.getElementById('fromCurrency')?.value; 
+            const to = document.getElementById('toCurrency')?.value; 
+            if(isNaN(amt) || !from || !to) return; 
+            const result = (amt / rates[from]) * rates[to]; 
+            const resultDiv = document.getElementById('currencyResultAll');
+            if (resultDiv) resultDiv.innerHTML = `${amt} ${from} ${getFlag(from)} = ${result.toFixed(2)} ${to} ${getFlag(to)}`; 
+        }
+
+        // ========== FUNÇÕES FINANCEIRAS ==========
+        let bancos = JSON.parse(localStorage.getItem('bancos') || '[]');
+        let cartoes = JSON.parse(localStorage.getItem('cartoes') || '[]');
+        let transacoes = JSON.parse(localStorage.getItem('transacoes') || '[]');
+        function updateFinanceDisplay() { renderBancos(); renderCartoes(); renderTransacoes(); updateResumo(); }
+        function updateResumo() { let receita = 0, despesa = 0; transacoes.forEach(t => { if(t.tipo === 'receita') receita += t.valor; else despesa += t.valor; }); let saldoTotal = receita - despesa; bancos.forEach(b => saldoTotal += b.saldo); const saldoEl = document.getElementById('saldo'); const receitaEl = document.getElementById('receita'); const despesaEl = document.getElementById('despesa'); if (saldoEl) saldoEl.innerHTML = `R$ ${saldoTotal.toFixed(2)}`; if (receitaEl) receitaEl.innerHTML = `R$ ${receita.toFixed(2)}`; if (despesaEl) despesaEl.innerHTML = `R$ ${despesa.toFixed(2)}`; }
+        function renderBancos() { const container = document.getElementById('listaBancos'); if(container) container.innerHTML = bancos.map((b, i) => `<div class="banco-item">🏦 ${b.nome}: R$ ${b.saldo.toFixed(2)} <button class="delete-btn" onclick="deleteBanco(${i})">🗑️</button></div>`).join('') || '<div style="opacity:0.6;">Nenhum banco</div>'; }
+        function renderCartoes() { const container = document.getElementById('listaCartoes'); if(container) container.innerHTML = cartoes.map((c, i) => `<div class="banco-item">💳 ${c.nome}: Limite R$ ${c.limite.toFixed(2)} <button class="delete-btn" onclick="deleteCartao(${i})">🗑️</button></div>`).join('') || '<div style="opacity:0.6;">Nenhum cartão</div>'; }
+        function renderTransacoes() { const container = document.getElementById('listaTransacoes'); if(container) container.innerHTML = transacoes.map((t, i) => `<div class="banco-item">📝 ${t.desc}: R$ ${t.valor.toFixed(2)} (${t.tipo === 'receita' ? '💰 Receita' : '💸 Despesa'}) <button class="delete-btn" onclick="deleteTransacao(${i})">🗑️</button></div>`).join('') || '<div style="opacity:0.6;">Nenhuma movimentação</div>'; updateResumo(); }
+        function addBanco() { let n=document.getElementById('bancoNome')?.value, s=parseFloat(document.getElementById('bancoSaldo')?.value); if(!n||isNaN(s)) return alert('Preencha dados'); bancos.push({nome:n, saldo:s}); localStorage.setItem('bancos', JSON.stringify(bancos)); renderBancos(); updateResumo(); if(document.getElementById('bancoNome')) document.getElementById('bancoNome').value=''; if(document.getElementById('bancoSaldo')) document.getElementById('bancoSaldo').value=''; }
+        function addCartao() { let n=document.getElementById('cartaoNome')?.value, l=parseFloat(document.getElementById('cartaoLimite')?.value); if(!n||isNaN(l)) return alert('Preencha dados'); cartoes.push({nome:n, limite:l}); localStorage.setItem('cartoes', JSON.stringify(cartoes)); renderCartoes(); if(document.getElementById('cartaoNome')) document.getElementById('cartaoNome').value=''; if(document.getElementById('cartaoLimite')) document.getElementById('cartaoLimite').value=''; }
+        function addTransacao() { let d=document.getElementById('desc')?.value, v=parseFloat(document.getElementById('valor')?.value), t=document.getElementById('tipo')?.value; if(!d||isNaN(v)) return alert('Preencha dados'); transacoes.push({desc:d, valor:v, tipo:t}); localStorage.setItem('transacoes', JSON.stringify(transacoes)); renderTransacoes(); if(document.getElementById('desc')) document.getElementById('desc').value=''; if(document.getElementById('valor')) document.getElementById('valor').value=''; }
+        function deleteBanco(i) { bancos.splice(i,1); localStorage.setItem('bancos', JSON.stringify(bancos)); renderBancos(); updateResumo(); }
+        function deleteCartao(i) { cartoes.splice(i,1); localStorage.setItem('cartoes', JSON.stringify(cartoes)); renderCartoes(); }
+        function deleteTransacao(i) { transacoes.splice(i,1); localStorage.setItem('transacoes', JSON.stringify(transacoes)); renderTransacoes(); }
+        function showFinanceTab(id) { 
+            const dashboard = document.getElementById('dashboard');
+            const bancosDiv = document.getElementById('bancos');
+            const cartoesDiv = document.getElementById('cartoes');
+            const transacoesDiv = document.getElementById('transacoes');
+            if (dashboard) dashboard.style.display = id === 'dashboard' ? 'block' : 'none';
+            if (bancosDiv) bancosDiv.style.display = id === 'bancos' ? 'block' : 'none';
+            if (cartoesDiv) cartoesDiv.style.display = id === 'cartoes' ? 'block' : 'none';
+            if (transacoesDiv) transacoesDiv.style.display = id === 'transacoes' ? 'block' : 'none';
+            document.querySelectorAll('.finance-nav button').forEach(b=>b.classList.remove('active-fin'));
+            const btn = document.getElementById(`fin${id.charAt(0).toUpperCase()+id.slice(1)}Btn`);
+            if (btn) btn.classList.add('active-fin');
+            if(id === 'bancos') renderBancos();
+            if(id === 'cartoes') renderCartoes();
+            if(id === 'transacoes') renderTransacoes();
+            if(id === 'dashboard') updateResumo();
+        }
+
+        // ========== NAVEGAÇÃO ==========
+        function selectTab(tabId) {
+            document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            if (tabId === 'gym') renderPremiumGym();
+            if (tabId === 'calendar') renderCalendar();
+            if (tabId === 'finance') updateFinanceDisplay();
+            if (tabId === 'timer') {
+                updateTimerHistory();
+                updateWorldClocks();
+            }
+        }
+
+        // ========== TEMA ==========
+        function toggleTheme() {
+            const isLight = document.body.classList.toggle('light-mode');
+            const themeBtn = document.getElementById('themeBtn');
+            if (themeBtn) themeBtn.innerText = isLight ? "🌙 Dark Mode" : "✨ Light Mode";
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        }
+        if (localStorage.getItem('theme') === 'light') document.body.classList.add('light-mode');
+
+        // ========== INICIALIZAÇÃO ==========
+        function saveScratchpad() { 
+            const textarea = document.getElementById('scratchpadText');
+            if (textarea) localStorage.setItem('scratchpad', textarea.value);
+            alert('Salvo!'); 
+        }
+        const scratchpadTextarea = document.getElementById('scratchpadText');
+        if (scratchpadTextarea) scratchpadTextarea.value = localStorage.getItem('scratchpad') || '';
+
+        fetchRates();
+        renderCalendar();
+        renderPremiumGym();
+        updateFinanceDisplay();
+        updateTimerHistory();
+        updateWorldClocks();
+        renderCalcHistory();
+        atualizarOpcoesUnidades();
+        if (document.querySelectorAll('.nav-item')[0]) document.querySelectorAll('.nav-item')[0].classList.add('active');
+        if (document.getElementById('basicDisplay')) document.getElementById('basicDisplay').innerText = '0';
+    </script>
+</body>
+</html>
